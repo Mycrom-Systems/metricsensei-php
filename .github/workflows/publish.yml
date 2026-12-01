@@ -1,0 +1,44 @@
+# Publishes this package to Packagist when a tag v<version> is pushed.
+# ms-core's scripts/publish-packages.py pushes that tag after a prod release changed the package (it regenerates
+# all six SDKs from the public API contracts and runs their tests first). Every Metric Sensei SDK has this same workflow: test.yml first, then one publish job.
+# Generated from ms-api scripts/sdkgen/templates/php/github/: change it there, never in the SDK repository.
+#
+# Packagist reads versions from this repository's tags; this job tells it about the new tag at once. Needs the
+# environment "packagist" to hold PACKAGIST_USERNAME and PACKAGIST_TOKEN (the Packagist account that owns
+# metricsensei/sdk and its API token, Packagist > Profile > Show API Token).
+#
+# Runs only once the repository variable PUBLISH_ENABLED is "true"; before that a tag publishes nothing. Run it by
+# hand on such a tag later: Actions > publish > Run workflow > Use workflow from: the tag.
+name: publish
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    if: ${{ vars.PUBLISH_ENABLED == 'true' }}
+    uses: ./.github/workflows/test.yml
+  publish:
+    needs: test
+    if: ${{ vars.PUBLISH_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    environment: packagist
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.5"
+      - name: Tag matches the package version
+        run: |
+          v="$(sed -nE "s/.*SDK_VERSION = '(.*)';.*/\1/p" src/BaseClient.php)"
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME != package version $v"; exit 1; }
+      - name: Tell Packagist about the new version
+        env:
+          PACKAGIST_USERNAME: ${{ secrets.PACKAGIST_USERNAME }}
+          PACKAGIST_TOKEN: ${{ secrets.PACKAGIST_TOKEN }}
+        run: |
+          curl -fsS -X POST "https://packagist.org/api/update-package" \
+            -H "Content-Type: application/json" -H "Authorization: Bearer $PACKAGIST_USERNAME:$PACKAGIST_TOKEN" \
+            -d "{\"repository\": \"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY\"}"

@@ -1,0 +1,28 @@
+{
+    "name": "metricsensei/sdk",
+    "description": "PHP SDK for Metric Sensei's Admin API and API/MCP Gateway",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "metric sensei",
+        "metricsensei",
+        "analytics",
+        "attribution",
+        "mcp",
+        "api"
+    ],
+    "homepage": "https://www.metricsensei.com",
+    "require": {
+        "php": ">=8.2",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "MetricSensei\\": "src/"
+        }
+    },
+    "scripts": {
+        "test": "php tests/run.php"
+    }
+}
