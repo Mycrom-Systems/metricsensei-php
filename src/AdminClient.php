@@ -5038,6 +5038,21 @@ class AdminClient extends BaseClient
     }
 
     /**
+     * Check that a website's first-party proxy works
+     *
+     * POST /clients/{client}/tracked-sites/{website}/proxy/check
+     *
+     * Arguments: client, website.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function checkSiteProxy(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/tracked-sites/{website}/proxy/check', 'pathParams' => ['client', 'website']], $params, $options);
+    }
+
+    /**
      * Everything we know about one visitor, person or household
      *
      * GET /clients/{client}/attribution/lookup
