@@ -13,7 +13,7 @@ and it pins those versions so an API change never surprises your code. No depend
 
 ## Install
 
-    composer require metricsensei/sdk:2026.1130.3
+    composer require metricsensei/sdk:2026.1130.4
 
 ## Five-minute quickstart
 
