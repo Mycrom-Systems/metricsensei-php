@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The Metric Sensei Admin API (version 2026-11-30): clients, people, data sources, connections,
+ * The Metric Sensei Admin API (version 2026-12-03): clients, people, data sources, connections,
  * tracking, billing views and the paid services' operations, one method per operation. Every call acts
  * as the person the key belongs to.
  *
@@ -23,7 +23,7 @@ class AdminClient extends BaseClient
     /** {@inheritDoc} */
     protected static function defaultVersion(): string
     {
-        return '2026-11-30';
+        return '2026-12-03';
     }
 
     /** {@inheritDoc} */
@@ -11484,6 +11484,21 @@ class AdminClient extends BaseClient
             null,
             $params,
         );
+    }
+
+    /**
+     * Get how each ad platform took the conversions sent
+     *
+     * GET /clients/{client}/conversions/match-health
+     *
+     * Arguments: client, days, platform, rule, quality, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getConversionMatchHealth(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/conversions/match-health', 'pathParams' => ['client'], 'query' => ['days', 'platform', 'rule', 'quality', 'fields']], $params, $options);
     }
 
     /**

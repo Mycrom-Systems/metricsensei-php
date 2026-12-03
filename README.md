@@ -6,14 +6,14 @@ The official PHP SDK for the two Metric Sensei APIs:
   the paid services' operations;
 - the **API/MCP Gateway** (`GatewayClient`): a client's connected data, read through tools.
 
-It is generated from the APIs' own contracts (Admin API 2026-11-30, gateway
+It is generated from the APIs' own contracts (Admin API 2026-12-03, gateway
 2026-11-21), so every operation has a method named after it (`list_clients` is `listClients`),
 and it pins those versions so an API change never surprises your code. No dependencies beyond the `curl` and
 `json` extensions. PHP 8.2 or newer.
 
 ## Install
 
-    composer require metricsensei/sdk:2026.1130.5
+    composer require metricsensei/sdk:2026.1203.0
 
 ## Five-minute quickstart
 
@@ -65,7 +65,7 @@ and it pins those versions so an API change never surprises your code. No depend
   credential is answered `401 key_retired`. The gateway also gets `Metric-Sensei-Client` from `'client'` (a key
   limited to one client may leave it out).
 - **Versions.** Each client sends `Metric-Sensei-Version` with the version this SDK was generated for.
-  `'version' => '2026-11-30'` pins a version explicitly, `'version' => 'latest'` follows the latest.
+  `'version' => '2026-12-03'` pins a version explicitly, `'version' => 'latest'` follows the latest.
   Each API lists the versions it still serves at `/versions` (for example https://api.metricsensei.com/versions).
 - **Errors.** Every failure is a `MetricSensei\ApiError` with the API's own fields (`status`, `errorCode`,
   `plainMessage`, `requestId`, `field`, `retryable`, `kind()`) or a `MetricSensei\ConnectionError`.
