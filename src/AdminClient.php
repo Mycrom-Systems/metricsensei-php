@@ -796,14 +796,14 @@ class AdminClient extends BaseClient
      *
      * GET /agencies/{agency}/rollup/{service}
      *
-     * Arguments: agency, service, days, label, clients, fields.
+     * Arguments: agency, service, days, view, label, clients, fields.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function getAgencyServiceRollup(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'GET', 'path' => '/agencies/{agency}/rollup/{service}', 'pathParams' => ['agency', 'service'], 'query' => ['days', 'label', 'clients', 'fields']], $params, $options);
+        return $this->call(['method' => 'GET', 'path' => '/agencies/{agency}/rollup/{service}', 'pathParams' => ['agency', 'service'], 'query' => ['days', 'view', 'label', 'clients', 'fields']], $params, $options);
     }
 
     /**
@@ -1488,6 +1488,21 @@ class AdminClient extends BaseClient
     public function getShopifyThemeEmbed(array $params = [], array $options = []): Response
     {
         return $this->call(['method' => 'GET', 'path' => '/clients/{client}/data-sources/{data_source}/shopify-tracking/embed', 'pathParams' => ['client', 'data_source'], 'query' => ['check', 'fields']], $params, $options);
+    }
+
+    /**
+     * The Metric Sensei custom pixel for a Shopify store on its own custom app
+     *
+     * GET /clients/{client}/data-sources/{data_source}/shopify-tracking/custom-pixel
+     *
+     * Arguments: client, data_source, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getShopifyCustomPixel(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/data-sources/{data_source}/shopify-tracking/custom-pixel', 'pathParams' => ['client', 'data_source'], 'query' => ['fields']], $params, $options);
     }
 
     /**
@@ -2766,18 +2781,18 @@ class AdminClient extends BaseClient
     }
 
     /**
-     * Mark a client as not eligible for Customer Match
+     * Save a client's Customer Match choice
      *
      * PUT /clients/{client}/data-sources/{data_source}/customer-match
      *
-     * Arguments: client, data_source, not_eligible.
+     * Arguments: client, data_source, terms, not_eligible.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function setDataSourceCustomerMatch(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'PUT', 'path' => '/clients/{client}/data-sources/{data_source}/customer-match', 'pathParams' => ['client', 'data_source'], 'body' => ['not_eligible']], $params, $options);
+        return $this->call(['method' => 'PUT', 'path' => '/clients/{client}/data-sources/{data_source}/customer-match', 'pathParams' => ['client', 'data_source'], 'body' => ['terms', 'not_eligible']], $params, $options);
     }
 
     /**
@@ -8395,6 +8410,36 @@ class AdminClient extends BaseClient
     }
 
     /**
+     * Compare speed with the pages ranking above you
+     *
+     * GET /clients/{client}/optimizer/sites/{website}/speed/rivals
+     *
+     * Arguments: client, website, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getOptimizerRivalSpeed(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/optimizer/sites/{website}/speed/rivals', 'pathParams' => ['client', 'website'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
+     * Compare speed with the pages above you now
+     *
+     * POST /clients/{client}/optimizer/sites/{website}/speed/rivals
+     *
+     * Arguments: client, website.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function compareOptimizerRivalSpeed(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/optimizer/sites/{website}/speed/rivals', 'pathParams' => ['client', 'website'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
      * List the fixes applied to a website
      *
      * GET /clients/{client}/optimizer/sites/{website}/fixes
@@ -12333,14 +12378,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/seo/keyword-ideas
      *
-     * Arguments: client, seed, kind, domain, min_volume, max_volume, min_difficulty, max_difficulty, min_cpc, max_cpc, intent, serp_feature, min_words, max_words, include, exclude, limit, location_code, language_code, project_id, confirm.
+     * Arguments: client, seed, kind, domain, min_volume, max_volume, min_difficulty, max_difficulty, min_cpc, max_cpc, intent, serp_feature, min_words, max_words, include, exclude, easy_win, limit, location_code, language_code, project_id, confirm.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function seoKeywordIdeas(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/seo/keyword-ideas', 'pathParams' => ['client'], 'body' => ['seed', 'kind', 'domain', 'min_volume', 'max_volume', 'min_difficulty', 'max_difficulty', 'min_cpc', 'max_cpc', 'intent', 'serp_feature', 'min_words', 'max_words', 'include', 'exclude', 'limit', 'location_code', 'language_code', 'project_id', 'confirm'], 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/seo/keyword-ideas', 'pathParams' => ['client'], 'body' => ['seed', 'kind', 'domain', 'min_volume', 'max_volume', 'min_difficulty', 'max_difficulty', 'min_cpc', 'max_cpc', 'intent', 'serp_feature', 'min_words', 'max_words', 'include', 'exclude', 'easy_win', 'limit', 'location_code', 'language_code', 'project_id', 'confirm'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -12581,6 +12626,51 @@ class AdminClient extends BaseClient
     public function seoBrokenBacklinks(array $params = [], array $options = []): Response
     {
         return $this->call(['method' => 'POST', 'path' => '/clients/{client}/seo/broken-backlinks', 'pathParams' => ['client'], 'body' => ['domain', 'limit', 'project_id', 'confirm'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Broken linked pages
+     *
+     * GET /clients/{client}/seo/broken-linked-pages
+     *
+     * Arguments: client, project_id, site_id, month, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function seoBrokenLinkedPages(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/seo/broken-linked-pages', 'pathParams' => ['client'], 'query' => ['project_id', 'site_id', 'month', 'fields']], $params, $options);
+    }
+
+    /**
+     * Pages above you
+     *
+     * GET /clients/{client}/seo/speed-rivals
+     *
+     * Arguments: client, project_id, site_id, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function seoSpeedRivals(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/seo/speed-rivals', 'pathParams' => ['client'], 'query' => ['project_id', 'site_id', 'fields']], $params, $options);
+    }
+
+    /**
+     * Check broken linked pages again
+     *
+     * POST /clients/{client}/seo/check-broken-linked-pages
+     *
+     * Arguments: client, project_id.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function seoCheckBrokenLinkedPages(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/seo/check-broken-linked-pages', 'pathParams' => ['client'], 'body' => ['project_id'], 'takesKey' => true], $params, $options);
     }
 
     /**

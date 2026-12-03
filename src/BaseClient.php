@@ -28,7 +28,7 @@ abstract class BaseClient
     public const CLIENT_HEADER = 'Metric-Sensei-Client';
     public const IDEMPOTENCY_HEADER = 'Idempotency-Key';
     /** The version of this package. */
-    public const SDK_VERSION = '2026.1130.4';
+    public const SDK_VERSION = '2026.1130.5';
     /** The longest single wait between tries, in seconds, whatever Retry-After says. */
     private const MAX_RETRY_WAIT = 60.0;
     private const LOCAL_HOSTS = ['localhost', '127.0.0.1', '::1', '[::1]'];
