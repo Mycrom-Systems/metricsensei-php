@@ -7,13 +7,13 @@ The official PHP SDK for the two Metric Sensei APIs:
 - the **API/MCP Gateway** (`GatewayClient`): a client's connected data, read through tools.
 
 It is generated from the APIs' own contracts (Admin API 2026-12-03, gateway
-2026-11-21), so every operation has a method named after it (`list_clients` is `listClients`),
+2026-12-05), so every operation has a method named after it (`list_clients` is `listClients`),
 and it pins those versions so an API change never surprises your code. No dependencies beyond the `curl` and
 `json` extensions. PHP 8.2 or newer.
 
 ## Install
 
-    composer require metricsensei/sdk:2026.1203.4
+    composer require metricsensei/sdk:2026.1205.0
 
 ## Five-minute quickstart
 
