@@ -2871,6 +2871,36 @@ class AdminClient extends BaseClient
     }
 
     /**
+     * Mark a setup check problem as done
+     *
+     * POST /clients/{client}/data-sources/{data_source}/setup-checks/done
+     *
+     * Arguments: client, data_source, check, connection, target.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function markSetupCheckDone(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/data-sources/{data_source}/setup-checks/done', 'pathParams' => ['client', 'data_source'], 'body' => ['check', 'connection', 'target'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Show a problem marked as done again
+     *
+     * POST /clients/{client}/data-sources/{data_source}/setup-checks/show-again
+     *
+     * Arguments: client, data_source, check, connection, target.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function showSetupCheckAgain(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/data-sources/{data_source}/setup-checks/show-again', 'pathParams' => ['client', 'data_source'], 'body' => ['check', 'connection', 'target'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
      * Check a data source's webhooks now
      *
      * POST /clients/{client}/data-sources/{data_source}/live-events/sync
@@ -15007,14 +15037,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/save-location
      *
-     * Arguments: client, body.
+     * Arguments: client, location_id, name, networks, timezone, update_window, notes, ports, cpu, refuse_inspected, discovery.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsSaveLocation(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-location', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-location', 'pathParams' => ['client'], 'body' => ['location_id', 'name', 'networks', 'timezone', 'update_window', 'notes', 'ports', 'cpu', 'refuse_inspected', 'discovery'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -15022,14 +15052,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/delete-location
      *
-     * Arguments: client, body.
+     * Arguments: client, location_id.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsDeleteLocation(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-location', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-location', 'pathParams' => ['client'], 'body' => ['location_id'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -15157,14 +15187,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/save-device
      *
-     * Arguments: client, body.
+     * Arguments: client, node_id, ip, label, location_id, probe, checks, snmp_profile, credentials, vendor, type, model, tags, notes, parent_id, eos_date, eol_date, expect_minutes, detect_id, accept, probe_locations, probe_rule.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsSaveDevice(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-device', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-device', 'pathParams' => ['client'], 'body' => ['node_id', 'ip', 'label', 'location_id', 'probe', 'checks', 'snmp_profile', 'credentials', 'vendor', 'type', 'model', 'tags', 'notes', 'parent_id', 'eos_date', 'eol_date', 'expect_minutes', 'detect_id', 'accept', 'probe_locations', 'probe_rule'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -15172,14 +15202,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/delete-device
      *
-     * Arguments: client, body.
+     * Arguments: client, node_id.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsDeleteDevice(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-device', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-device', 'pathParams' => ['client'], 'body' => ['node_id'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -15247,14 +15277,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/save-monitor
      *
-     * Arguments: client, body.
+     * Arguments: client, monitor_id, label, checks, paused, tags, probe_locations, probe_rule.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsSaveMonitor(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-monitor', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-monitor', 'pathParams' => ['client'], 'body' => ['monitor_id', 'label', 'checks', 'paused', 'tags', 'probe_locations', 'probe_rule'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -15262,14 +15292,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/delete-monitor
      *
-     * Arguments: client, body.
+     * Arguments: client, monitor_id.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsDeleteMonitor(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-monitor', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-monitor', 'pathParams' => ['client'], 'body' => ['monitor_id'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -15277,14 +15307,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/save-group
      *
-     * Arguments: client, body.
+     * Arguments: client, group_id, name, description, devices, match, probe_locations, probe_rule.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsSaveGroup(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-group', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-group', 'pathParams' => ['client'], 'body' => ['group_id', 'name', 'description', 'devices', 'match', 'probe_locations', 'probe_rule'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -15292,14 +15322,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/delete-group
      *
-     * Arguments: client, body.
+     * Arguments: client, group_id.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsDeleteGroup(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-group', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-group', 'pathParams' => ['client'], 'body' => ['group_id'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -15322,14 +15352,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/save-snmp-profile
      *
-     * Arguments: client, body.
+     * Arguments: client, profile_id, name, version, port, timeout, retries, community, username, level, auth_protocol, priv_protocol, auth_password, priv_password.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsSaveSnmpProfile(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-snmp-profile', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-snmp-profile', 'pathParams' => ['client'], 'body' => ['profile_id', 'name', 'version', 'port', 'timeout', 'retries', 'community', 'username', 'level', 'auth_protocol', 'priv_protocol', 'auth_password', 'priv_password'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -15337,14 +15367,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/delete-snmp-profile
      *
-     * Arguments: client, body.
+     * Arguments: client, profile_id.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsDeleteSnmpProfile(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-snmp-profile', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-snmp-profile', 'pathParams' => ['client'], 'body' => ['profile_id'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -15352,14 +15382,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/save-event-rule
      *
-     * Arguments: client, body.
+     * Arguments: client, rule_id, name, match, action, severity, clears, enabled.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsSaveEventRule(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-event-rule', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-event-rule', 'pathParams' => ['client'], 'body' => ['rule_id', 'name', 'match', 'action', 'severity', 'clears', 'enabled'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -15367,14 +15397,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/delete-event-rule
      *
-     * Arguments: client, body.
+     * Arguments: client, rule_id.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsDeleteEventRule(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-event-rule', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-event-rule', 'pathParams' => ['client'], 'body' => ['rule_id'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -15382,14 +15412,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/save-threshold
      *
-     * Arguments: client, body.
+     * Arguments: client, threshold_id, name, metric, mode, op, value, rearm, samples, severity, enabled, direction, sensitivity, baseline_days, scope.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsSaveThreshold(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-threshold', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-threshold', 'pathParams' => ['client'], 'body' => ['threshold_id', 'name', 'metric', 'mode', 'op', 'value', 'rearm', 'samples', 'severity', 'enabled', 'direction', 'sensitivity', 'baseline_days', 'scope'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -15397,14 +15427,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/delete-threshold
      *
-     * Arguments: client, body.
+     * Arguments: client, threshold_id.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsDeleteThreshold(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-threshold', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-threshold', 'pathParams' => ['client'], 'body' => ['threshold_id'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -15562,14 +15592,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/save-rule
      *
-     * Arguments: client, body.
+     * Arguments: client, rule_id, name, enabled, match, delay_minutes, steps, notify_clear.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsSaveRule(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-rule', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-rule', 'pathParams' => ['client'], 'body' => ['rule_id', 'name', 'enabled', 'match', 'delay_minutes', 'steps', 'notify_clear'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -15577,14 +15607,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/delete-rule
      *
-     * Arguments: client, body.
+     * Arguments: client, rule_id.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsDeleteRule(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-rule', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-rule', 'pathParams' => ['client'], 'body' => ['rule_id'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -15592,14 +15622,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/save-maintenance
      *
-     * Arguments: client, body.
+     * Arguments: client, window_id, name, start, minutes, timezone, repeat, weekdays, scope.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsSaveMaintenance(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-maintenance', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-maintenance', 'pathParams' => ['client'], 'body' => ['window_id', 'name', 'start', 'minutes', 'timezone', 'repeat', 'weekdays', 'scope'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -15607,14 +15637,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/delete-maintenance
      *
-     * Arguments: client, body.
+     * Arguments: client, window_id.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsDeleteMaintenance(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-maintenance', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-maintenance', 'pathParams' => ['client'], 'body' => ['window_id'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -15622,14 +15652,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/save-settings
      *
-     * Arguments: client, body.
+     * Arguments: client, auto_websites, auto_sources, retention_days, traps, syslog, syslog_max_severity, flows, events_per_device_per_minute, topology_every_hours, config_backup_hours, default_credentials, temperature_unit, hardware_alarms, storage_alarms, threat_scan_ports, threat_sweep_hosts, threat_out_mb, public_hidden_sites, probe_locations, probe_rule.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsSaveSettings(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-settings', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-settings', 'pathParams' => ['client'], 'body' => ['auto_websites', 'auto_sources', 'retention_days', 'traps', 'syslog', 'syslog_max_severity', 'flows', 'events_per_device_per_minute', 'topology_every_hours', 'config_backup_hours', 'default_credentials', 'temperature_unit', 'hardware_alarms', 'storage_alarms', 'threat_scan_ports', 'threat_sweep_hosts', 'threat_out_mb', 'public_hidden_sites', 'probe_locations', 'probe_rule'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -15652,14 +15682,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/save-contact
      *
-     * Arguments: client, body.
+     * Arguments: client, email, email_on, sms_on.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsSaveContact(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-contact', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-contact', 'pathParams' => ['client'], 'body' => ['email', 'email_on', 'sms_on'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -17122,14 +17152,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/save-status-page
      *
-     * Arguments: client, body.
+     * Arguments: client, page_id, title, intro, components, subscribe, history, logo, accent, website, slug, domain, indexable.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsSaveStatusPage(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-status-page', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-status-page', 'pathParams' => ['client'], 'body' => ['page_id', 'title', 'intro', 'components', 'subscribe', 'history', 'logo', 'accent', 'website', 'slug', 'domain', 'indexable'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -17137,14 +17167,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/delete-status-page
      *
-     * Arguments: client, body.
+     * Arguments: client, page_id.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsDeleteStatusPage(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-status-page', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-status-page', 'pathParams' => ['client'], 'body' => ['page_id'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -17152,14 +17182,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/save-status-incident
      *
-     * Arguments: client, body.
+     * Arguments: client, page_id, incident_id, title, status, message, component_ids.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsSaveStatusIncident(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-status-incident', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-status-incident', 'pathParams' => ['client'], 'body' => ['page_id', 'incident_id', 'title', 'status', 'message', 'component_ids'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -17212,14 +17242,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/save-sla-targets
      *
-     * Arguments: client, body.
+     * Arguments: client, default, groups, devices.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsSaveSlaTargets(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-sla-targets', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-sla-targets', 'pathParams' => ['client'], 'body' => ['default', 'groups', 'devices'], 'takesKey' => true], $params, $options);
     }
 
     /**
