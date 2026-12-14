@@ -1521,6 +1521,21 @@ class AdminClient extends BaseClient
     }
 
     /**
+     * Whether a Shopify store sends its tracking through the store's own address
+     *
+     * GET /clients/{client}/data-sources/{data_source}/shopify-tracking/proxy-status
+     *
+     * Arguments: client, data_source, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getShopifyProxyStatus(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/data-sources/{data_source}/shopify-tracking/proxy-status', 'pathParams' => ['client', 'data_source'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
      * Whether Blazeo is sending leads to a Blazeo data source
      *
      * GET /clients/{client}/data-sources/{data_source}/blazeo
@@ -4691,6 +4706,21 @@ class AdminClient extends BaseClient
     }
 
     /**
+     * Whether the website's purchases get their lifetime first marketing touch, and how far back it reaches
+     *
+     * GET /clients/{client}/tracked-sites/{website}/lifetime-touch
+     *
+     * Arguments: client, website, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getLifetimeTouchStatus(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/lifetime-touch', 'pathParams' => ['client', 'website'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
      * Every website of the client with its cross-device paths setting and status
      *
      * GET /clients/{client}/cross-device
@@ -5540,14 +5570,29 @@ class AdminClient extends BaseClient
      *
      * PUT /clients/{client}/tracked-sites/{website}/proxy
      *
-     * Arguments: client, website, path, relay.
+     * Arguments: client, website, path, relay, tag_file, loader.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function enableSiteProxy(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'PUT', 'path' => '/clients/{client}/tracked-sites/{website}/proxy', 'pathParams' => ['client', 'website'], 'body' => ['path', 'relay']], $params, $options);
+        return $this->call(['method' => 'PUT', 'path' => '/clients/{client}/tracked-sites/{website}/proxy', 'pathParams' => ['client', 'website'], 'body' => ['path', 'relay', 'tag_file', 'loader']], $params, $options);
+    }
+
+    /**
+     * Choose how the page loads the tag from the website's own domain
+     *
+     * PATCH /clients/{client}/tracked-sites/{website}/proxy
+     *
+     * Arguments: client, website, loader.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function setSiteProxyLoader(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'PATCH', 'path' => '/clients/{client}/tracked-sites/{website}/proxy', 'pathParams' => ['client', 'website'], 'body' => ['loader']], $params, $options);
     }
 
     /**
@@ -5819,6 +5864,36 @@ class AdminClient extends BaseClient
     public function fixDashboardTile(array $params = [], array $options = []): Response
     {
         return $this->call(['method' => 'POST', 'path' => '/clients/{client}/dashboards/ai/fix-tile', 'pathParams' => ['client'], 'body' => ['tile', 'date_range', 'refresh'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Change a dashboard with AI
+     *
+     * POST /clients/{client}/dashboards/ai/refine
+     *
+     * Arguments: client, spec, request, history.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function refineDashboard(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/dashboards/ai/refine', 'pathParams' => ['client'], 'body' => ['spec', 'request', 'history'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Get a dashboard change from AI
+     *
+     * GET /clients/{client}/dashboard-changes/{refine}
+     *
+     * Arguments: client, refine, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getDashboardChange(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/dashboard-changes/{refine}', 'pathParams' => ['client', 'refine'], 'query' => ['fields']], $params, $options);
     }
 
     /**
@@ -7923,6 +7998,21 @@ class AdminClient extends BaseClient
     public function getClickQualityStatus(array $params = [], array $options = []): Response
     {
         return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/click-quality', 'pathParams' => ['client', 'website'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
+     * Which embedded forms and booking widgets the tracking tag counted on a website
+     *
+     * GET /clients/{client}/tracked-sites/{website}/widgets
+     *
+     * Arguments: client, website, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getTagWidgets(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/widgets', 'pathParams' => ['client', 'website'], 'query' => ['fields']], $params, $options);
     }
 
     /**
@@ -11980,6 +12070,21 @@ class AdminClient extends BaseClient
     public function getConversionsProfit(array $params = [], array $options = []): Response
     {
         return $this->call(['method' => 'GET', 'path' => '/clients/{client}/conversions/profit', 'pathParams' => ['client'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
+     * Rebuild a store's cost book
+     *
+     * POST /clients/{client}/conversions/profit/rebuild
+     *
+     * Arguments: client, store.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function rebuildConversionsCostBook(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/conversions/profit/rebuild', 'pathParams' => ['client'], 'body' => ['store'], 'takesKey' => true], $params, $options);
     }
 
     /**
