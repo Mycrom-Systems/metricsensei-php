@@ -1536,6 +1536,21 @@ class AdminClient extends BaseClient
     }
 
     /**
+     * Whether a Shopify store's checkout is recorded for session replay and heatmaps
+     *
+     * GET /clients/{client}/data-sources/{data_source}/shopify-tracking/checkout-status
+     *
+     * Arguments: client, data_source, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getShopifyCheckoutStatus(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/data-sources/{data_source}/shopify-tracking/checkout-status', 'pathParams' => ['client', 'data_source'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
      * Whether Blazeo is sending leads to a Blazeo data source
      *
      * GET /clients/{client}/data-sources/{data_source}/blazeo
@@ -7565,14 +7580,14 @@ class AdminClient extends BaseClient
      *
      * GET /clients/{client}/tracked-sites/{website}/analytics/replays
      *
-     * Arguments: client, website, range, start, end, page, signal, error, element, device, browser, country, channel, entry_page, goal, new_visitor, min_seconds, max_seconds, sort, fields, limit, cursor.
+     * Arguments: client, website, range, start, end, page, signal, error, element, device, browser, country, channel, entry_page, goal, new_visitor, source, min_seconds, max_seconds, sort, fields, limit, cursor.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function listAnalyticsReplays(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/analytics/replays', 'pathParams' => ['client', 'website'], 'query' => ['range', 'start', 'end', 'page', 'signal', 'error', 'element', 'device', 'browser', 'country', 'channel', 'entry_page', 'goal', 'new_visitor', 'min_seconds', 'max_seconds', 'sort', 'fields', 'limit', 'cursor']], $params, $options);
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/analytics/replays', 'pathParams' => ['client', 'website'], 'query' => ['range', 'start', 'end', 'page', 'signal', 'error', 'element', 'device', 'browser', 'country', 'channel', 'entry_page', 'goal', 'new_visitor', 'source', 'min_seconds', 'max_seconds', 'sort', 'fields', 'limit', 'cursor']], $params, $options);
     }
 
     /**
@@ -8013,6 +8028,51 @@ class AdminClient extends BaseClient
     public function getTagWidgets(array $params = [], array $options = []): Response
     {
         return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/widgets', 'pathParams' => ['client', 'website'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
+     * Which tag data a website stopped sending
+     *
+     * GET /clients/{client}/tracked-sites/{website}/tag-signals
+     *
+     * Arguments: client, website, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getTagSignals(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/tag-signals', 'pathParams' => ['client', 'website'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
+     * Check a website's tag data now
+     *
+     * POST /clients/{client}/tracked-sites/{website}/tag-signals/recheck
+     *
+     * Arguments: client, website.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function recheckTagSignals(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/tracked-sites/{website}/tag-signals/recheck', 'pathParams' => ['client', 'website'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Mute or unmute a tag data warning
+     *
+     * POST /clients/{client}/tracked-sites/{website}/tag-signals/mute
+     *
+     * Arguments: client, website, signal, days, clear.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function muteTagWarning(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/tracked-sites/{website}/tag-signals/mute', 'pathParams' => ['client', 'website'], 'body' => ['signal', 'days', 'clear'], 'takesKey' => true], $params, $options);
     }
 
     /**
