@@ -217,14 +217,14 @@ class AdminClient extends BaseClient
      *
      * PUT /me/notifications
      *
-     * Arguments: setup_digest, maintenance, change_notices, task_emails.
+     * Arguments: setup_digest, maintenance, change_notices, task_emails, seo_digest.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function setMyNotifications(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'PUT', 'path' => '/me/notifications', 'body' => ['setup_digest', 'maintenance', 'change_notices', 'task_emails']], $params, $options);
+        return $this->call(['method' => 'PUT', 'path' => '/me/notifications', 'body' => ['setup_digest', 'maintenance', 'change_notices', 'task_emails', 'seo_digest']], $params, $options);
     }
 
     /**
