@@ -8031,6 +8031,21 @@ class AdminClient extends BaseClient
     }
 
     /**
+     * Which kinds of extra form fill the tracking tag did on a website
+     *
+     * GET /clients/{client}/tracked-sites/{website}/fill
+     *
+     * Arguments: client, website, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getFillStatus(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/fill', 'pathParams' => ['client', 'website'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
      * Which tag data a website stopped sending
      *
      * GET /clients/{client}/tracked-sites/{website}/tag-signals
