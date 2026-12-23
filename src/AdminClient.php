@@ -4499,14 +4499,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/tracked-sites
      *
-     * Arguments: client, name, status, domain, subdomains, separate_www, app_id, services, settings, links, kind.
+     * Arguments: client, name, status, domain, subdomains, separate_www, app_id, services, settings, send_again, links, kind.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function createTrackedSite(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/tracked-sites', 'pathParams' => ['client'], 'body' => ['name', 'status', 'domain', 'subdomains', 'separate_www', 'app_id', 'services', 'settings', 'links', 'kind'], 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/tracked-sites', 'pathParams' => ['client'], 'body' => ['name', 'status', 'domain', 'subdomains', 'separate_www', 'app_id', 'services', 'settings', 'send_again', 'links', 'kind'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -4544,14 +4544,14 @@ class AdminClient extends BaseClient
      *
      * PATCH /clients/{client}/tracked-sites/{website}
      *
-     * Arguments: client, website, name, status, domain, subdomains, separate_www, app_id, services, settings, links.
+     * Arguments: client, website, name, status, domain, subdomains, separate_www, app_id, services, settings, send_again, links.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function updateTrackedSite(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'PATCH', 'path' => '/clients/{client}/tracked-sites/{website}', 'pathParams' => ['client', 'website'], 'body' => ['name', 'status', 'domain', 'subdomains', 'separate_www', 'app_id', 'services', 'settings', 'links']], $params, $options);
+        return $this->call(['method' => 'PATCH', 'path' => '/clients/{client}/tracked-sites/{website}', 'pathParams' => ['client', 'website'], 'body' => ['name', 'status', 'domain', 'subdomains', 'separate_www', 'app_id', 'services', 'settings', 'send_again', 'links']], $params, $options);
     }
 
     /**
@@ -5826,14 +5826,14 @@ class AdminClient extends BaseClient
      *
      * PUT /clients/{client}/dashboards/{dashboard}/email
      *
-     * Arguments: client, dashboard, enabled, people, hour, extraBody.
+     * Arguments: client, dashboard, enabled, people, hour, send_again, extraBody.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function setDashboardEmail(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'PUT', 'path' => '/clients/{client}/dashboards/{dashboard}/email', 'pathParams' => ['client', 'dashboard'], 'body' => ['enabled', 'people', 'hour'], 'extraBody' => true], $params, $options);
+        return $this->call(['method' => 'PUT', 'path' => '/clients/{client}/dashboards/{dashboard}/email', 'pathParams' => ['client', 'dashboard'], 'body' => ['enabled', 'people', 'hour', 'send_again'], 'extraBody' => true], $params, $options);
     }
 
     /**
@@ -6189,14 +6189,14 @@ class AdminClient extends BaseClient
      *
      * PUT /clients/{client}/reports/{report}/destinations
      *
-     * Arguments: client, report, destinations, extraBody.
+     * Arguments: client, report, destinations, send_again, extraBody.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function setReportDestinations(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'PUT', 'path' => '/clients/{client}/reports/{report}/destinations', 'pathParams' => ['client', 'report'], 'body' => ['destinations'], 'extraBody' => true], $params, $options);
+        return $this->call(['method' => 'PUT', 'path' => '/clients/{client}/reports/{report}/destinations', 'pathParams' => ['client', 'report'], 'body' => ['destinations', 'send_again'], 'extraBody' => true], $params, $options);
     }
 
     /**
@@ -7204,14 +7204,14 @@ class AdminClient extends BaseClient
      *
      * GET /clients/{client}/tracked-sites/{website}/analytics/overview
      *
-     * Arguments: client, website, range, start, end, data, interval, compare, compare_start, compare_end, match_weekday, fields.
+     * Arguments: client, website, range, start, end, data, interval, compare, compare_start, compare_end, match_weekday, bots, fields.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function getAnalyticsOverview(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/analytics/overview', 'pathParams' => ['client', 'website'], 'query' => ['range', 'start', 'end', 'data', 'interval', 'compare', 'compare_start', 'compare_end', 'match_weekday', 'fields']], $params, $options);
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/analytics/overview', 'pathParams' => ['client', 'website'], 'query' => ['range', 'start', 'end', 'data', 'interval', 'compare', 'compare_start', 'compare_end', 'match_weekday', 'bots', 'fields']], $params, $options);
     }
 
     /**
@@ -7219,14 +7219,14 @@ class AdminClient extends BaseClient
      *
      * GET /clients/{client}/tracked-sites/{website}/analytics/breakdown/{dimension}
      *
-     * Arguments: client, website, dimension, range, start, end, compare, compare_start, compare_end, match_weekday, data, raw, limit, q, filter, fields.
+     * Arguments: client, website, dimension, range, start, end, compare, compare_start, compare_end, match_weekday, bots, data, raw, limit, q, filter, fields.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function getAnalyticsBreakdown(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/analytics/breakdown/{dimension}', 'pathParams' => ['client', 'website', 'dimension'], 'query' => ['range', 'start', 'end', 'compare', 'compare_start', 'compare_end', 'match_weekday', 'data', 'raw', 'limit', 'q', 'filter', 'fields']], $params, $options);
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/analytics/breakdown/{dimension}', 'pathParams' => ['client', 'website', 'dimension'], 'query' => ['range', 'start', 'end', 'compare', 'compare_start', 'compare_end', 'match_weekday', 'bots', 'data', 'raw', 'limit', 'q', 'filter', 'fields']], $params, $options);
     }
 
     /**
@@ -7234,14 +7234,14 @@ class AdminClient extends BaseClient
      *
      * GET /clients/{client}/tracked-sites/{website}/analytics/drill
      *
-     * Arguments: client, website, dim, value, within, by, parts, model, window, channel_windows, lifetime, raw, range, start, end, compare, compare_start, compare_end, match_weekday, data, fields.
+     * Arguments: client, website, dim, value, within, by, parts, model, window, channel_windows, lifetime, raw, range, start, end, compare, compare_start, compare_end, match_weekday, bots, data, fields.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function getAnalyticsDrill(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/analytics/drill', 'pathParams' => ['client', 'website'], 'query' => ['dim', 'value', 'within', 'by', 'parts', 'model', 'window', 'channel_windows', 'lifetime', 'raw', 'range', 'start', 'end', 'compare', 'compare_start', 'compare_end', 'match_weekday', 'data', 'fields']], $params, $options);
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/analytics/drill', 'pathParams' => ['client', 'website'], 'query' => ['dim', 'value', 'within', 'by', 'parts', 'model', 'window', 'channel_windows', 'lifetime', 'raw', 'range', 'start', 'end', 'compare', 'compare_start', 'compare_end', 'match_weekday', 'bots', 'data', 'fields']], $params, $options);
     }
 
     /**
@@ -7279,14 +7279,14 @@ class AdminClient extends BaseClient
      *
      * GET /clients/{client}/tracked-sites/{website}/analytics/events
      *
-     * Arguments: client, website, hidden, range, start, end, compare, compare_start, compare_end, match_weekday, fields.
+     * Arguments: client, website, hidden, range, start, end, compare, compare_start, compare_end, match_weekday, bots, fields.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function getAnalyticsEvents(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/analytics/events', 'pathParams' => ['client', 'website'], 'query' => ['hidden', 'range', 'start', 'end', 'compare', 'compare_start', 'compare_end', 'match_weekday', 'fields']], $params, $options);
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/analytics/events', 'pathParams' => ['client', 'website'], 'query' => ['hidden', 'range', 'start', 'end', 'compare', 'compare_start', 'compare_end', 'match_weekday', 'bots', 'fields']], $params, $options);
     }
 
     /**
@@ -7294,14 +7294,14 @@ class AdminClient extends BaseClient
      *
      * GET /clients/{client}/tracked-sites/{website}/analytics/goals
      *
-     * Arguments: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, data, fields.
+     * Arguments: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, bots, data, fields.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function getAnalyticsGoals(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/analytics/goals', 'pathParams' => ['client', 'website'], 'query' => ['range', 'start', 'end', 'compare', 'compare_start', 'compare_end', 'match_weekday', 'data', 'fields']], $params, $options);
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/analytics/goals', 'pathParams' => ['client', 'website'], 'query' => ['range', 'start', 'end', 'compare', 'compare_start', 'compare_end', 'match_weekday', 'bots', 'data', 'fields']], $params, $options);
     }
 
     /**
@@ -7324,14 +7324,14 @@ class AdminClient extends BaseClient
      *
      * GET /clients/{client}/tracked-sites/{website}/analytics/revenue
      *
-     * Arguments: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, by, fields.
+     * Arguments: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, bots, by, fields.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function getAnalyticsRevenue(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/analytics/revenue', 'pathParams' => ['client', 'website'], 'query' => ['range', 'start', 'end', 'compare', 'compare_start', 'compare_end', 'match_weekday', 'by', 'fields']], $params, $options);
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/analytics/revenue', 'pathParams' => ['client', 'website'], 'query' => ['range', 'start', 'end', 'compare', 'compare_start', 'compare_end', 'match_weekday', 'bots', 'by', 'fields']], $params, $options);
     }
 
     /**
@@ -8639,14 +8639,14 @@ class AdminClient extends BaseClient
      *
      * GET /clients/{client}/tracked-sites/{website}/analytics/ga4
      *
-     * Arguments: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, fields.
+     * Arguments: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, bots, fields.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function getAnalyticsGa4(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/analytics/ga4', 'pathParams' => ['client', 'website'], 'query' => ['range', 'start', 'end', 'compare', 'compare_start', 'compare_end', 'match_weekday', 'fields']], $params, $options);
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/analytics/ga4', 'pathParams' => ['client', 'website'], 'query' => ['range', 'start', 'end', 'compare', 'compare_start', 'compare_end', 'match_weekday', 'bots', 'fields']], $params, $options);
     }
 
     /**
@@ -8699,14 +8699,14 @@ class AdminClient extends BaseClient
      *
      * GET /clients/{client}/tracked-sites/{website}/analytics/reports/{report_name}
      *
-     * Arguments: client, website, report_name, filter, range, start, end, compare, compare_start, compare_end, match_weekday, data, by, device, test, platform, sort, raw, limit, q, event, model, window, channel_windows, lifetime, accounting, conversion, models, network, export, calibrate, claimed, fields.
+     * Arguments: client, website, report_name, filter, range, start, end, compare, compare_start, compare_end, match_weekday, bots, data, by, device, test, platform, sort, raw, limit, q, event, model, window, channel_windows, lifetime, accounting, conversion, models, network, export, calibrate, claimed, fields.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function getAnalyticsReport(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/analytics/reports/{report_name}', 'pathParams' => ['client', 'website', 'report_name'], 'query' => ['filter', 'range', 'start', 'end', 'compare', 'compare_start', 'compare_end', 'match_weekday', 'data', 'by', 'device', 'test', 'platform', 'sort', 'raw', 'limit', 'q', 'event', 'model', 'window', 'channel_windows', 'lifetime', 'accounting', 'conversion', 'models', 'network', 'export', 'calibrate', 'claimed', 'fields']], $params, $options);
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/analytics/reports/{report_name}', 'pathParams' => ['client', 'website', 'report_name'], 'query' => ['filter', 'range', 'start', 'end', 'compare', 'compare_start', 'compare_end', 'match_weekday', 'bots', 'data', 'by', 'device', 'test', 'platform', 'sort', 'raw', 'limit', 'q', 'event', 'model', 'window', 'channel_windows', 'lifetime', 'accounting', 'conversion', 'models', 'network', 'export', 'calibrate', 'claimed', 'fields']], $params, $options);
     }
 
     /**
@@ -10106,14 +10106,14 @@ class AdminClient extends BaseClient
      *
      * PUT /clients/{client}/overviews/{overview}/email
      *
-     * Arguments: client, overview, on, recipients, extraBody.
+     * Arguments: client, overview, on, recipients, send_again, extraBody.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function setBusinessOverviewEmail(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'PUT', 'path' => '/clients/{client}/overviews/{overview}/email', 'pathParams' => ['client', 'overview'], 'body' => ['on', 'recipients'], 'extraBody' => true], $params, $options);
+        return $this->call(['method' => 'PUT', 'path' => '/clients/{client}/overviews/{overview}/email', 'pathParams' => ['client', 'overview'], 'body' => ['on', 'recipients', 'send_again'], 'extraBody' => true], $params, $options);
     }
 
     /**
@@ -10363,14 +10363,14 @@ class AdminClient extends BaseClient
      *
      * PATCH /clients/{client}/calls/numbers/{tracking_number}
      *
-     * Arguments: client, tracking_number, label, source, medium, campaign, forward_to, ring_seconds, whisper, spam_challenge, website, show_when, record, text_forward, text_sms, text_emails, call_value, extraBody.
+     * Arguments: client, tracking_number, label, source, medium, campaign, forward_to, ring_seconds, whisper, spam_challenge, website, show_when, record, text_forward, text_sms, text_emails, send_again, call_value, extraBody.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function updateTrackingNumber(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'PATCH', 'path' => '/clients/{client}/calls/numbers/{tracking_number}', 'pathParams' => ['client', 'tracking_number'], 'body' => ['label', 'source', 'medium', 'campaign', 'forward_to', 'ring_seconds', 'whisper', 'spam_challenge', 'website', 'show_when', 'record', 'text_forward', 'text_sms', 'text_emails', 'call_value'], 'extraBody' => true], $params, $options);
+        return $this->call(['method' => 'PATCH', 'path' => '/clients/{client}/calls/numbers/{tracking_number}', 'pathParams' => ['client', 'tracking_number'], 'body' => ['label', 'source', 'medium', 'campaign', 'forward_to', 'ring_seconds', 'whisper', 'spam_challenge', 'website', 'show_when', 'record', 'text_forward', 'text_sms', 'text_emails', 'send_again', 'call_value'], 'extraBody' => true], $params, $options);
     }
 
     /**
@@ -10772,14 +10772,14 @@ class AdminClient extends BaseClient
      *
      * PATCH /clients/{client}/calls/settings
      *
-     * Arguments: client, forward_to, timezone, hours, closed_action, closed_message, missed_message, whisper, spam_block, spam_challenge, spam_challenge_message, missed_action, record_calls, recording_notice, recording_notice_off, recording_notice_acknowledged, transcribe, outside_transcripts, ai_notes, keywords, keep_recordings_days, blocked_numbers, text_forward, text_sms, text_emails, call_value_rule, call_value_cents, call_value_min_seconds, call_value_currency, extraBody.
+     * Arguments: client, forward_to, timezone, hours, closed_action, closed_message, missed_message, whisper, spam_block, spam_challenge, spam_challenge_message, missed_action, record_calls, recording_notice, recording_notice_off, recording_notice_acknowledged, transcribe, outside_transcripts, ai_notes, keywords, keep_recordings_days, blocked_numbers, text_forward, text_sms, text_emails, send_again, call_value_rule, call_value_cents, call_value_min_seconds, call_value_currency, extraBody.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function updateCallSettings(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'PATCH', 'path' => '/clients/{client}/calls/settings', 'pathParams' => ['client'], 'body' => ['forward_to', 'timezone', 'hours', 'closed_action', 'closed_message', 'missed_message', 'whisper', 'spam_block', 'spam_challenge', 'spam_challenge_message', 'missed_action', 'record_calls', 'recording_notice', 'recording_notice_off', 'recording_notice_acknowledged', 'transcribe', 'outside_transcripts', 'ai_notes', 'keywords', 'keep_recordings_days', 'blocked_numbers', 'text_forward', 'text_sms', 'text_emails', 'call_value_rule', 'call_value_cents', 'call_value_min_seconds', 'call_value_currency'], 'extraBody' => true], $params, $options);
+        return $this->call(['method' => 'PATCH', 'path' => '/clients/{client}/calls/settings', 'pathParams' => ['client'], 'body' => ['forward_to', 'timezone', 'hours', 'closed_action', 'closed_message', 'missed_message', 'whisper', 'spam_block', 'spam_challenge', 'spam_challenge_message', 'missed_action', 'record_calls', 'recording_notice', 'recording_notice_off', 'recording_notice_acknowledged', 'transcribe', 'outside_transcripts', 'ai_notes', 'keywords', 'keep_recordings_days', 'blocked_numbers', 'text_forward', 'text_sms', 'text_emails', 'send_again', 'call_value_rule', 'call_value_cents', 'call_value_min_seconds', 'call_value_currency'], 'extraBody' => true], $params, $options);
     }
 
     /**
@@ -16981,14 +16981,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/save-rule
      *
-     * Arguments: client, rule_id, name, enabled, match, delay_minutes, steps, notify_clear.
+     * Arguments: client, rule_id, name, enabled, match, delay_minutes, send_again, steps, notify_clear.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsSaveRule(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-rule', 'pathParams' => ['client'], 'body' => ['rule_id', 'name', 'enabled', 'match', 'delay_minutes', 'steps', 'notify_clear'], 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-rule', 'pathParams' => ['client'], 'body' => ['rule_id', 'name', 'enabled', 'match', 'delay_minutes', 'send_again', 'steps', 'notify_clear'], 'takesKey' => true], $params, $options);
     }
 
     /**
