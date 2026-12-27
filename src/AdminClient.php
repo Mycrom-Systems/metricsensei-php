@@ -354,14 +354,14 @@ class AdminClient extends BaseClient
      *
      * GET /server-tools/{tool}
      *
-     * Arguments: tool, client, name, names, type, ip, q, selector, url, host, port, service, id, fields.
+     * Arguments: tool, client, name, names, type, ip, q, selector, url, host, port, service, id, device, fields.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function runServerTool(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'GET', 'path' => '/server-tools/{tool}', 'pathParams' => ['tool'], 'query' => ['client', 'name', 'names', 'type', 'ip', 'q', 'selector', 'url', 'host', 'port', 'service', 'id', 'fields']], $params, $options);
+        return $this->call(['method' => 'GET', 'path' => '/server-tools/{tool}', 'pathParams' => ['tool'], 'query' => ['client', 'name', 'names', 'type', 'ip', 'q', 'selector', 'url', 'host', 'port', 'service', 'id', 'device', 'fields']], $params, $options);
     }
 
     /**
@@ -818,6 +818,36 @@ class AdminClient extends BaseClient
             'scheduled_deletions',
             $params,
         );
+    }
+
+    /**
+     * See whether an agency's account is closed
+     *
+     * GET /agencies/{agency}/closure
+     *
+     * Arguments: agency, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getAgencyClosure(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/agencies/{agency}/closure', 'pathParams' => ['agency'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
+     * Open a closed account for an export
+     *
+     * POST /agencies/{agency}/closure/open
+     *
+     * Arguments: agency.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function openClosedAccount(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/agencies/{agency}/closure/open', 'pathParams' => ['agency'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -2099,14 +2129,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/data-sharing
      *
-     * Arguments: client, name, kind, bucket, prefix, region, role_arn, datasets, data_sources, history_months, hour, timezone, paused, personal_hashes, personal_plain, tiktok_permission.
+     * Arguments: client, name, kind, bucket, prefix, region, role_arn, datasets, data_sources, history_months, hour, timezone, paused, personal_hashes, personal_plain, margin_figures, tiktok_permission.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function dataSharingSave(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/data-sharing', 'pathParams' => ['client'], 'body' => ['name', 'kind', 'bucket', 'prefix', 'region', 'role_arn', 'datasets', 'data_sources', 'history_months', 'hour', 'timezone', 'paused', 'personal_hashes', 'personal_plain', 'tiktok_permission'], 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/data-sharing', 'pathParams' => ['client'], 'body' => ['name', 'kind', 'bucket', 'prefix', 'region', 'role_arn', 'datasets', 'data_sources', 'history_months', 'hour', 'timezone', 'paused', 'personal_hashes', 'personal_plain', 'margin_figures', 'tiktok_permission'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -2129,14 +2159,14 @@ class AdminClient extends BaseClient
      *
      * PUT /clients/{client}/data-sharing/{destination}
      *
-     * Arguments: client, destination, name, kind, bucket, prefix, region, role_arn, datasets, data_sources, history_months, hour, timezone, paused, personal_hashes, personal_plain, tiktok_permission.
+     * Arguments: client, destination, name, kind, bucket, prefix, region, role_arn, datasets, data_sources, history_months, hour, timezone, paused, personal_hashes, personal_plain, margin_figures, tiktok_permission.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function dataSharingUpdate(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'PUT', 'path' => '/clients/{client}/data-sharing/{destination}', 'pathParams' => ['client', 'destination'], 'body' => ['name', 'kind', 'bucket', 'prefix', 'region', 'role_arn', 'datasets', 'data_sources', 'history_months', 'hour', 'timezone', 'paused', 'personal_hashes', 'personal_plain', 'tiktok_permission']], $params, $options);
+        return $this->call(['method' => 'PUT', 'path' => '/clients/{client}/data-sharing/{destination}', 'pathParams' => ['client', 'destination'], 'body' => ['name', 'kind', 'bucket', 'prefix', 'region', 'role_arn', 'datasets', 'data_sources', 'history_months', 'hour', 'timezone', 'paused', 'personal_hashes', 'personal_plain', 'margin_figures', 'tiktok_permission']], $params, $options);
     }
 
     /**
@@ -10456,14 +10486,14 @@ class AdminClient extends BaseClient
      *
      * PUT /agencies/{agency}/client-portal
      *
-     * Arguments: agency, host, sender.
+     * Arguments: agency, host, sender, sign_in.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function setAgencyClientPortal(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'PUT', 'path' => '/agencies/{agency}/client-portal', 'pathParams' => ['agency'], 'body' => ['host', 'sender']], $params, $options);
+        return $this->call(['method' => 'PUT', 'path' => '/agencies/{agency}/client-portal', 'pathParams' => ['agency'], 'body' => ['host', 'sender', 'sign_in']], $params, $options);
     }
 
     /**
@@ -10479,6 +10509,82 @@ class AdminClient extends BaseClient
     public function removeAgencyClientPortal(array $params = [], array $options = []): Response
     {
         return $this->call(['method' => 'DELETE', 'path' => '/agencies/{agency}/client-portal', 'pathParams' => ['agency']], $params, $options);
+    }
+
+    /**
+     * List who is signed in on the agency's client portal
+     *
+     * GET /agencies/{agency}/client-portal/sign-ins
+     *
+     * Arguments: agency, fields, limit, cursor.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function listClientPortalSignIns(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/agencies/{agency}/client-portal/sign-ins', 'pathParams' => ['agency'], 'query' => ['fields', 'limit', 'cursor']], $params, $options);
+    }
+
+    /**
+     * Every item of listClientPortalSignIns(), fetching page after page.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     * @return \Generator<int, mixed>
+     */
+    public function iterClientPortalSignIns(array $params = [], array $options = []): \Generator
+    {
+        return $this->paginate(
+            fn (array $p): Response => $this->listClientPortalSignIns($p, $options),
+            null,
+            $params,
+        );
+    }
+
+    /**
+     * Sign everyone out of the agency's client portal
+     *
+     * DELETE /agencies/{agency}/client-portal/sign-ins
+     *
+     * Arguments: agency.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function endClientPortalSignIns(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'DELETE', 'path' => '/agencies/{agency}/client-portal/sign-ins', 'pathParams' => ['agency']], $params, $options);
+    }
+
+    /**
+     * Sign one person out of the agency's client portal
+     *
+     * DELETE /agencies/{agency}/client-portal/sign-ins/{sign_in}
+     *
+     * Arguments: agency, sign_in.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function endClientPortalSignIn(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'DELETE', 'path' => '/agencies/{agency}/client-portal/sign-ins/{sign_in}', 'pathParams' => ['agency', 'sign_in']], $params, $options);
+    }
+
+    /**
+     * Email someone in a client the client portal's address
+     *
+     * POST /agencies/{agency}/client-portal/clients/{client}/people/{username}/link
+     *
+     * Arguments: agency, client, username.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function sendClientPortalLink(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/agencies/{agency}/client-portal/clients/{client}/people/{username}/link', 'pathParams' => ['agency', 'client', 'username'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -12256,14 +12362,14 @@ class AdminClient extends BaseClient
      *
      * PATCH /clients/{client}/calls/settings
      *
-     * Arguments: client, forward_to, timezone, hours, closed_action, closed_message, missed_message, whisper, spam_block, spam_challenge, spam_challenge_message, missed_action, record_calls, recording_notice, recording_notice_off, recording_notice_acknowledged, transcribe, outside_transcripts, ai_notes, keywords, keep_recordings_days, sales_window_days, blocked_numbers, text_forward, text_sms, text_emails, send_again, call_value_rule, call_value_cents, call_value_min_seconds, call_value_currency, extraBody.
+     * Arguments: client, forward_to, timezone, hours, closed_action, closed_message, missed_message, whisper, spam_block, spam_challenge, spam_challenge_message, missed_action, record_calls, recording_notice, recording_notice_off, recording_notice_acknowledged, transcribe, outside_transcripts, ai_notes, keywords, keep_recordings_days, swap_text_links, sales_window_days, blocked_numbers, text_forward, text_sms, text_emails, send_again, call_value_rule, call_value_cents, call_value_min_seconds, call_value_currency, extraBody.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function updateCallSettings(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'PATCH', 'path' => '/clients/{client}/calls/settings', 'pathParams' => ['client'], 'body' => ['forward_to', 'timezone', 'hours', 'closed_action', 'closed_message', 'missed_message', 'whisper', 'spam_block', 'spam_challenge', 'spam_challenge_message', 'missed_action', 'record_calls', 'recording_notice', 'recording_notice_off', 'recording_notice_acknowledged', 'transcribe', 'outside_transcripts', 'ai_notes', 'keywords', 'keep_recordings_days', 'sales_window_days', 'blocked_numbers', 'text_forward', 'text_sms', 'text_emails', 'send_again', 'call_value_rule', 'call_value_cents', 'call_value_min_seconds', 'call_value_currency'], 'extraBody' => true], $params, $options);
+        return $this->call(['method' => 'PATCH', 'path' => '/clients/{client}/calls/settings', 'pathParams' => ['client'], 'body' => ['forward_to', 'timezone', 'hours', 'closed_action', 'closed_message', 'missed_message', 'whisper', 'spam_block', 'spam_challenge', 'spam_challenge_message', 'missed_action', 'record_calls', 'recording_notice', 'recording_notice_off', 'recording_notice_acknowledged', 'transcribe', 'outside_transcripts', 'ai_notes', 'keywords', 'keep_recordings_days', 'swap_text_links', 'sales_window_days', 'blocked_numbers', 'text_forward', 'text_sms', 'text_emails', 'send_again', 'call_value_rule', 'call_value_cents', 'call_value_min_seconds', 'call_value_currency'], 'extraBody' => true], $params, $options);
     }
 
     /**
@@ -14106,14 +14212,14 @@ class AdminClient extends BaseClient
      *
      * PATCH /clients/{client}/conversions/settings
      *
-     * Arguments: client, paused, require_consent, test_event_code, openai_sending, share_margins, lead_notices, extraBody.
+     * Arguments: client, paused, require_consent, test_event_code, openai_sending, share_margins, crm_brake_count, crm_brake_share, crm_held, lead_notices, extraBody.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function updateConversionsSettings(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'PATCH', 'path' => '/clients/{client}/conversions/settings', 'pathParams' => ['client'], 'body' => ['paused', 'require_consent', 'test_event_code', 'openai_sending', 'share_margins', 'lead_notices'], 'extraBody' => true], $params, $options);
+        return $this->call(['method' => 'PATCH', 'path' => '/clients/{client}/conversions/settings', 'pathParams' => ['client'], 'body' => ['paused', 'require_consent', 'test_event_code', 'openai_sending', 'share_margins', 'crm_brake_count', 'crm_brake_share', 'crm_held', 'lead_notices'], 'extraBody' => true], $params, $options);
     }
 
     /**
