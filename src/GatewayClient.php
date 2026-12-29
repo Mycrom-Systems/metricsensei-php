@@ -185,7 +185,7 @@ class GatewayClient extends BaseClient
     /**
      * Runs the data_query tool (POST /tools/data_query).
      *
-     * Arguments: dataset, start_date, end_date, dimensions, metrics, filters, order_by, limit, cursor, data_source, include_duplicates, convert_to, stored_customer_ids.
+     * Arguments: dataset, start_date, end_date, all_dates, dimensions, metrics, filters, order_by, limit, cursor, data_source, include_duplicates, convert_to, stored_customer_ids.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options

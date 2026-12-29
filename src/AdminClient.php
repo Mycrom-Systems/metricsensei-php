@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The Metric Sensei Admin API (version 2026-12-17): clients, people, data sources, connections,
+ * The Metric Sensei Admin API (version 2026-12-28): clients, people, data sources, connections,
  * tracking, billing views and the paid services' operations, one method per operation. Every call acts
  * as the person the key belongs to.
  *
@@ -23,7 +23,7 @@ class AdminClient extends BaseClient
     /** {@inheritDoc} */
     protected static function defaultVersion(): string
     {
-        return '2026-12-17';
+        return '2026-12-28';
     }
 
     /** {@inheritDoc} */
@@ -1359,14 +1359,14 @@ class AdminClient extends BaseClient
      *
      * GET /clients/{client}/usage
      *
-     * Arguments: client, days, fields.
+     * Arguments: client, days, range, fields.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function getClientUsage(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/usage', 'pathParams' => ['client'], 'query' => ['days', 'fields']], $params, $options);
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/usage', 'pathParams' => ['client'], 'query' => ['days', 'range', 'fields']], $params, $options);
     }
 
     /**
@@ -1374,14 +1374,14 @@ class AdminClient extends BaseClient
      *
      * GET /agencies/{agency}/usage
      *
-     * Arguments: agency, days, fields.
+     * Arguments: agency, days, range, fields.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function getAgencyGatewayUsage(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'GET', 'path' => '/agencies/{agency}/usage', 'pathParams' => ['agency'], 'query' => ['days', 'fields']], $params, $options);
+        return $this->call(['method' => 'GET', 'path' => '/agencies/{agency}/usage', 'pathParams' => ['agency'], 'query' => ['days', 'range', 'fields']], $params, $options);
     }
 
     /**
@@ -1389,14 +1389,14 @@ class AdminClient extends BaseClient
      *
      * GET /clients/{client}/summary
      *
-     * Arguments: client, tiles, lazy, fields.
+     * Arguments: client, tiles, lazy, range, fields.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function getClientSummary(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/summary', 'pathParams' => ['client'], 'query' => ['tiles', 'lazy', 'fields']], $params, $options);
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/summary', 'pathParams' => ['client'], 'query' => ['tiles', 'lazy', 'range', 'fields']], $params, $options);
     }
 
     /**
@@ -1479,14 +1479,14 @@ class AdminClient extends BaseClient
      *
      * GET /agencies/{agency}/summary
      *
-     * Arguments: agency, tiles, lazy, fields.
+     * Arguments: agency, tiles, lazy, range, fields.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function getAgencySummary(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'GET', 'path' => '/agencies/{agency}/summary', 'pathParams' => ['agency'], 'query' => ['tiles', 'lazy', 'fields']], $params, $options);
+        return $this->call(['method' => 'GET', 'path' => '/agencies/{agency}/summary', 'pathParams' => ['agency'], 'query' => ['tiles', 'lazy', 'range', 'fields']], $params, $options);
     }
 
     /**
@@ -1985,6 +1985,36 @@ class AdminClient extends BaseClient
     public function updateOutsideData(array $params = [], array $options = []): Response
     {
         return $this->call(['method' => 'PATCH', 'path' => '/clients/{client}/outside-data', 'pathParams' => ['client'], 'body' => ['holidays', 'weather', 'search_interest', 'places', 'skip_places', 'terms']], $params, $options);
+    }
+
+    /**
+     * Show who may type queries for the client
+     *
+     * GET /clients/{client}/sql-settings
+     *
+     * Arguments: client, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getSqlSettings(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/sql-settings', 'pathParams' => ['client'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
+     * Change who may type queries for the client
+     *
+     * PATCH /clients/{client}/sql-settings
+     *
+     * Arguments: client, who, downloads.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function updateSqlSettings(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'PATCH', 'path' => '/clients/{client}/sql-settings', 'pathParams' => ['client'], 'body' => ['who', 'downloads']], $params, $options);
     }
 
     /**
@@ -5086,6 +5116,36 @@ class AdminClient extends BaseClient
     }
 
     /**
+     * Show who may type queries for the agency's clients
+     *
+     * GET /agencies/{agency}/sql-settings
+     *
+     * Arguments: agency, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getAgencySqlSettings(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/agencies/{agency}/sql-settings', 'pathParams' => ['agency'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
+     * Change who may type queries for the agency's clients
+     *
+     * PATCH /agencies/{agency}/sql-settings
+     *
+     * Arguments: agency, who, downloads.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function updateAgencySqlSettings(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'PATCH', 'path' => '/agencies/{agency}/sql-settings', 'pathParams' => ['agency'], 'body' => ['who', 'downloads']], $params, $options);
+    }
+
+    /**
      * The agency's Slack workspaces and Teams organizations for Sensei
      *
      * GET /agencies/{agency}/chat-apps
@@ -5116,6 +5176,36 @@ class AdminClient extends BaseClient
     }
 
     /**
+     * Whether the client is set as Medical or Legal, and what that limits
+     *
+     * GET /clients/{client}/settings/sensitive-data
+     *
+     * Arguments: client, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getSensitiveData(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/settings/sensitive-data', 'pathParams' => ['client'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
+     * Set the client as Medical or Legal
+     *
+     * PUT /clients/{client}/settings/sensitive-data
+     *
+     * Arguments: client, kind, confirm.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function setSensitiveData(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'PUT', 'path' => '/clients/{client}/settings/sensitive-data', 'pathParams' => ['client'], 'body' => ['kind', 'confirm']], $params, $options);
+    }
+
+    /**
      * The client's industry and whether it is in the industry benchmarks
      *
      * GET /clients/{client}/benchmarks
@@ -5143,6 +5233,51 @@ class AdminClient extends BaseClient
     public function setClientBenchmarks(array $params = [], array $options = []): Response
     {
         return $this->call(['method' => 'PUT', 'path' => '/clients/{client}/benchmarks', 'pathParams' => ['client'], 'body' => ['industry', 'included']], $params, $options);
+    }
+
+    /**
+     * The client's list of brand searches and the names in use now
+     *
+     * GET /clients/{client}/brand-searches
+     *
+     * Arguments: client, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getClientBrandSearches(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/brand-searches', 'pathParams' => ['client'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
+     * Save the client's list of brand searches
+     *
+     * PUT /clients/{client}/brand-searches
+     *
+     * Arguments: client, names, not_us.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function setClientBrandSearches(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'PUT', 'path' => '/clients/{client}/brand-searches', 'pathParams' => ['client'], 'body' => ['names', 'not_us']], $params, $options);
+    }
+
+    /**
+     * Try a list of brand searches on the client's real searches
+     *
+     * POST /clients/{client}/brand-searches/preview
+     *
+     * Arguments: client, names, not_us.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function previewClientBrandSearches(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/brand-searches/preview', 'pathParams' => ['client'], 'body' => ['names', 'not_us']], $params, $options);
     }
 
     /**
@@ -5670,6 +5805,36 @@ class AdminClient extends BaseClient
     public function getCrossDeviceStatus(array $params = [], array $options = []): Response
     {
         return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/cross-device', 'pathParams' => ['client', 'website'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
+     * Whether a Shopify store's website counts each add to cart once, and what the check last saw
+     *
+     * GET /clients/{client}/tracked-sites/{website}/shopify-cart-once
+     *
+     * Arguments: client, website, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getShopifyCartOnce(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/shopify-cart-once', 'pathParams' => ['client', 'website'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
+     * Switch counting a Shopify store's adds to cart once off, or ask for it to be switched on
+     *
+     * PUT /clients/{client}/tracked-sites/{website}/shopify-cart-once
+     *
+     * Arguments: client, website, on, tested.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function setShopifyCartOnce(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'PUT', 'path' => '/clients/{client}/tracked-sites/{website}/shopify-cart-once', 'pathParams' => ['client', 'website'], 'body' => ['on', 'tested']], $params, $options);
     }
 
     /**
@@ -10104,6 +10269,21 @@ class AdminClient extends BaseClient
     }
 
     /**
+     * Get a website's GA4 link and where its numbers come from
+     *
+     * GET /clients/{client}/tracked-sites/{website}/analytics/ga4-link
+     *
+     * Arguments: client, website, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getAnalyticsGa4Link(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/tracked-sites/{website}/analytics/ga4-link', 'pathParams' => ['client', 'website'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
      * Get GA4's audience breakdowns for a website
      *
      * GET /clients/{client}/tracked-sites/{website}/analytics/audience
@@ -10888,6 +11068,52 @@ class AdminClient extends BaseClient
     public function decideOptimizerQualityItem(array $params = [], array $options = []): Response
     {
         return $this->call(['method' => 'POST', 'path' => '/clients/{client}/optimizer/sites/{website}/quality/decisions', 'pathParams' => ['client', 'website'], 'body' => ['kind', 'value', 'decision'], 'extraBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * List the words the spelling check allows
+     *
+     * GET /clients/{client}/optimizer/allowed-words
+     *
+     * Arguments: client, fields, limit, cursor.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function listOptimizerAllowedWords(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/optimizer/allowed-words', 'pathParams' => ['client'], 'query' => ['fields', 'limit', 'cursor']], $params, $options);
+    }
+
+    /**
+     * Every item of listOptimizerAllowedWords(), fetching page after page.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     * @return \Generator<int, mixed>
+     */
+    public function iterOptimizerAllowedWords(array $params = [], array $options = []): \Generator
+    {
+        return $this->paginate(
+            fn (array $p): Response => $this->listOptimizerAllowedWords($p, $options),
+            null,
+            $params,
+        );
+    }
+
+    /**
+     * Add or remove words the spelling check allows
+     *
+     * POST /clients/{client}/optimizer/allowed-words
+     *
+     * Arguments: client, add, remove, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function changeOptimizerAllowedWords(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/optimizer/allowed-words', 'pathParams' => ['client'], 'body' => ['add', 'remove'], 'extraBody' => true, 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -12104,14 +12330,14 @@ class AdminClient extends BaseClient
      *
      * GET /clients/{client}/calls/calls
      *
-     * Arguments: client, start_date, end_date, number_id, status, mark, source, tag, min_seconds, max_seconds, first, include, fields, limit, cursor.
+     * Arguments: client, start_date, end_date, number_id, status, mark, source, tag, min_seconds, max_seconds, first, lead, include, fields, limit, cursor.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function listCalls(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/calls/calls', 'pathParams' => ['client'], 'query' => ['start_date', 'end_date', 'number_id', 'status', 'mark', 'source', 'tag', 'min_seconds', 'max_seconds', 'first', 'include', 'fields', 'limit', 'cursor']], $params, $options);
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/calls/calls', 'pathParams' => ['client'], 'query' => ['start_date', 'end_date', 'number_id', 'status', 'mark', 'source', 'tag', 'min_seconds', 'max_seconds', 'first', 'lead', 'include', 'fields', 'limit', 'cursor']], $params, $options);
     }
 
     /**
@@ -13834,14 +14060,14 @@ class AdminClient extends BaseClient
      *
      * GET /clients/{client}/conversions/overview
      *
-     * Arguments: client, days, fields.
+     * Arguments: client, days, range, fields.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function getConversionsOverview(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/conversions/overview', 'pathParams' => ['client'], 'query' => ['days', 'fields']], $params, $options);
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/conversions/overview', 'pathParams' => ['client'], 'query' => ['days', 'range', 'fields']], $params, $options);
     }
 
     /**
@@ -14386,6 +14612,21 @@ class AdminClient extends BaseClient
     public function acceptConversionLeadQuality(array $params = [], array $options = []): Response
     {
         return $this->call(['method' => 'POST', 'path' => '/clients/{client}/conversions/lead-quality', 'pathParams' => ['client'], 'body' => ['leads'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Say whether a form fill is staff's
+     *
+     * POST /clients/{client}/conversions/lead-staff
+     *
+     * Arguments: client, leads.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function markConversionLeadStaff(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/conversions/lead-staff', 'pathParams' => ['client'], 'body' => ['leads'], 'takesKey' => true], $params, $options);
     }
 
     /**
