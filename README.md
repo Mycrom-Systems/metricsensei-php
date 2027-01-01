@@ -16,12 +16,12 @@ and it pins those versions so an API change never surprises your code. No depend
 The package is not on Packagist yet, so install it from this repository:
 
     composer config repositories.metricsensei vcs https://github.com/Mycrom-Systems/metricsensei-php
-    composer require metricsensei/sdk:2026.1228.0
+    composer require metricsensei/sdk:2026.1228.1
 
 ## Five-minute quickstart
 
-1. **Create a key.** Sign in to the admin page, open **Admin API keys** (bottom of the left menu) and
-   choose **Create Admin API key**. Copy its key ID (`msk_u_...`) and secret: the secret is shown only once.
+1. **Create a key.** Sign in to the admin page, open your account menu (your picture at the top right),
+   choose **API Keys**, then **Create API key**. Copy its key ID (`msk_u_...`) and secret: the secret is shown only once.
    Keep both on a server, never in code you share.
 
 2. **Make a call** (with the key in `METRICSENSEI_KEY_ID` and `METRICSENSEI_SECRET`, `new MetricSensei()`
