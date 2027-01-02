@@ -16,7 +16,7 @@ and it pins those versions so an API change never surprises your code. No depend
 The package is not on Packagist yet, so install it from this repository:
 
     composer config repositories.metricsensei vcs https://github.com/Mycrom-Systems/metricsensei-php
-    composer require metricsensei/sdk:2026.1228.1
+    composer require metricsensei/sdk:2026.1228.2
 
 ## Five-minute quickstart
 

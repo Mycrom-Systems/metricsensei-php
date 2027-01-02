@@ -278,14 +278,14 @@ class AdminClient extends BaseClient
      *
      * PUT /me/notifications
      *
-     * Arguments: setup_digest, maintenance, change_notices, task_emails, seo_digest.
+     * Arguments: setup_digest, maintenance, change_notices, task_emails, lead_emails, seo_digest.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function setMyNotifications(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'PUT', 'path' => '/me/notifications', 'body' => ['setup_digest', 'maintenance', 'change_notices', 'task_emails', 'seo_digest']], $params, $options);
+        return $this->call(['method' => 'PUT', 'path' => '/me/notifications', 'body' => ['setup_digest', 'maintenance', 'change_notices', 'task_emails', 'lead_emails', 'seo_digest']], $params, $options);
     }
 
     /**
@@ -940,6 +940,113 @@ class AdminClient extends BaseClient
     public function getAgencyPortfolio(array $params = [], array $options = []): Response
     {
         return $this->call(['method' => 'GET', 'path' => '/agencies/{agency}/portfolio', 'pathParams' => ['agency'], 'query' => ['label', 'fields']], $params, $options);
+    }
+
+    /**
+     * List an agency's clients with their results
+     *
+     * GET /agencies/{agency}/client-list
+     *
+     * Arguments: agency, q, label, status, ai, attention, sort, dir, page, fields, limit, cursor.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function searchAgencyClients(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/agencies/{agency}/client-list', 'pathParams' => ['agency'], 'query' => ['q', 'label', 'status', 'ai', 'attention', 'sort', 'dir', 'page', 'fields', 'limit', 'cursor']], $params, $options);
+    }
+
+    /**
+     * Every item of searchAgencyClients(), fetching page after page.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     * @return \Generator<int, mixed>
+     */
+    public function iterSearchAgencyClients(array $params = [], array $options = []): \Generator
+    {
+        return $this->paginate(
+            fn (array $p): Response => $this->searchAgencyClients($p, $options),
+            null,
+            $params,
+        );
+    }
+
+    /**
+     * Download an agency's client list as a CSV
+     *
+     * POST /agencies/{agency}/client-list/export
+     *
+     * Arguments: agency, q, label, status, ai, attention, sort, dir.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function exportAgencyClients(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/agencies/{agency}/client-list/export', 'pathParams' => ['agency'], 'body' => ['q', 'label', 'status', 'ai', 'attention', 'sort', 'dir'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * List your saved views of the agency's client list
+     *
+     * GET /agencies/{agency}/saved-views
+     *
+     * Arguments: agency, screen, fields, limit, cursor.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function listAgencySavedViews(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/agencies/{agency}/saved-views', 'pathParams' => ['agency'], 'query' => ['screen', 'fields', 'limit', 'cursor']], $params, $options);
+    }
+
+    /**
+     * Every item of listAgencySavedViews(), fetching page after page.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     * @return \Generator<int, mixed>
+     */
+    public function iterAgencySavedViews(array $params = [], array $options = []): \Generator
+    {
+        return $this->paginate(
+            fn (array $p): Response => $this->listAgencySavedViews($p, $options),
+            'views',
+            $params,
+        );
+    }
+
+    /**
+     * Save a view of the agency's client list
+     *
+     * POST /agencies/{agency}/saved-views
+     *
+     * Arguments: agency, screen, name, state, shared, id.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function saveAgencyView(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/agencies/{agency}/saved-views', 'pathParams' => ['agency'], 'body' => ['screen', 'name', 'state', 'shared', 'id'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Delete a saved view of the agency's client list
+     *
+     * DELETE /agencies/{agency}/saved-views/{view}
+     *
+     * Arguments: agency, view.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function deleteAgencySavedView(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'DELETE', 'path' => '/agencies/{agency}/saved-views/{view}', 'pathParams' => ['agency', 'view']], $params, $options);
     }
 
     /**
@@ -2456,6 +2563,172 @@ class AdminClient extends BaseClient
     public function dataSharingAgency(array $params = [], array $options = []): Response
     {
         return $this->call(['method' => 'GET', 'path' => '/agencies/{agency}/data-sharing', 'pathParams' => ['agency'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
+     * A client's own BigQuery: connection, tables and limits
+     *
+     * GET /clients/{client}/data-sources/{data_source}/own-warehouse
+     *
+     * Arguments: client, data_source, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getOwnWarehouse(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/data-sources/{data_source}/own-warehouse', 'pathParams' => ['client', 'data_source'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
+     * The setup script for your own BigQuery
+     *
+     * GET /clients/{client}/data-sources/{data_source}/own-warehouse/script
+     *
+     * Arguments: client, data_source, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getOwnWarehouseScript(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/data-sources/{data_source}/own-warehouse/script', 'pathParams' => ['client', 'data_source'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
+     * Check the connection to your own BigQuery
+     *
+     * POST /clients/{client}/data-sources/{data_source}/own-warehouse/check
+     *
+     * Arguments: client, data_source.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function checkOwnWarehouse(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/data-sources/{data_source}/own-warehouse/check', 'pathParams' => ['client', 'data_source'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * List the tables in one of your BigQuery datasets
+     *
+     * GET /clients/{client}/data-sources/{data_source}/own-warehouse/tables
+     *
+     * Arguments: client, data_source, dataset, fields, limit, cursor.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function listOwnWarehouseTables(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/data-sources/{data_source}/own-warehouse/tables', 'pathParams' => ['client', 'data_source'], 'query' => ['dataset', 'fields', 'limit', 'cursor']], $params, $options);
+    }
+
+    /**
+     * Every item of listOwnWarehouseTables(), fetching page after page.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     * @return \Generator<int, mixed>
+     */
+    public function iterOwnWarehouseTables(array $params = [], array $options = []): \Generator
+    {
+        return $this->paginate(
+            fn (array $p): Response => $this->listOwnWarehouseTables($p, $options),
+            null,
+            $params,
+        );
+    }
+
+    /**
+     * Read a table of your own BigQuery
+     *
+     * POST /clients/{client}/data-sources/{data_source}/own-warehouse/tables
+     *
+     * Arguments: client, data_source, dataset, table, columns, date_column, revisit_days, schedule, paused.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function addOwnWarehouseTable(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/data-sources/{data_source}/own-warehouse/tables', 'pathParams' => ['client', 'data_source'], 'body' => ['dataset', 'table', 'columns', 'date_column', 'revisit_days', 'schedule', 'paused'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Preview a table of your own BigQuery with its cost
+     *
+     * POST /clients/{client}/data-sources/{data_source}/own-warehouse/preview
+     *
+     * Arguments: client, data_source, dataset, table, rows, columns, date_column, revisit_days, schedule.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function previewOwnWarehouseTable(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/data-sources/{data_source}/own-warehouse/preview', 'pathParams' => ['client', 'data_source'], 'body' => ['dataset', 'table', 'rows', 'columns', 'date_column', 'revisit_days', 'schedule']], $params, $options);
+    }
+
+    /**
+     * Change or pause a table of your own BigQuery
+     *
+     * PUT /clients/{client}/data-sources/{data_source}/own-warehouse/tables/{table}
+     *
+     * Arguments: client, data_source, table, columns, date_column, revisit_days, schedule, paused.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function updateOwnWarehouseTable(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'PUT', 'path' => '/clients/{client}/data-sources/{data_source}/own-warehouse/tables/{table}', 'pathParams' => ['client', 'data_source', 'table'], 'body' => ['columns', 'date_column', 'revisit_days', 'schedule', 'paused']], $params, $options);
+    }
+
+    /**
+     * Stop reading a table of your own BigQuery
+     *
+     * DELETE /clients/{client}/data-sources/{data_source}/own-warehouse/tables/{table}
+     *
+     * Arguments: client, data_source, table.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function removeOwnWarehouseTable(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'DELETE', 'path' => '/clients/{client}/data-sources/{data_source}/own-warehouse/tables/{table}', 'pathParams' => ['client', 'data_source', 'table']], $params, $options);
+    }
+
+    /**
+     * Import a table of your own BigQuery now
+     *
+     * POST /clients/{client}/data-sources/{data_source}/own-warehouse/tables/{table}/import
+     *
+     * Arguments: client, data_source, table.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function importOwnWarehouseTable(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/data-sources/{data_source}/own-warehouse/tables/{table}/import', 'pathParams' => ['client', 'data_source', 'table'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Read a table's whole history again
+     *
+     * POST /clients/{client}/data-sources/{data_source}/own-warehouse/tables/{table}/read-again
+     *
+     * Arguments: client, data_source, table.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function readOwnWarehouseTableAgain(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/data-sources/{data_source}/own-warehouse/tables/{table}/read-again', 'pathParams' => ['client', 'data_source', 'table'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -12559,6 +12832,66 @@ class AdminClient extends BaseClient
     }
 
     /**
+     * Metric Sensei Sync's channels and agents of a client
+     *
+     * GET /clients/{client}/ai-sync
+     *
+     * Arguments: client, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getAiSync(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/ai-sync', 'pathParams' => ['client'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
+     * Close a Metric Sensei Sync channel for good
+     *
+     * POST /clients/{client}/ai-sync/channels/{channel}/close
+     *
+     * Arguments: client, channel.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function closeAiSyncChannel(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/ai-sync/channels/{channel}/close', 'pathParams' => ['client', 'channel'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Take a person or API key out of a Metric Sensei Sync channel
+     *
+     * POST /clients/{client}/ai-sync/channels/{channel}/remove-member
+     *
+     * Arguments: client, channel, member.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function removeAiSyncMember(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/ai-sync/channels/{channel}/remove-member', 'pathParams' => ['client', 'channel'], 'body' => ['member'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Block an agent or a member in Metric Sensei Sync
+     *
+     * POST /clients/{client}/ai-sync/block
+     *
+     * Arguments: client, who.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function blockAiSync(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/ai-sync/block', 'pathParams' => ['client'], 'body' => ['who'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
      * Get the AI Services overview
      *
      * GET /clients/{client}/ai/overview
@@ -12966,6 +13299,21 @@ class AdminClient extends BaseClient
             'texts',
             $params,
         );
+    }
+
+    /**
+     * Delete a text
+     *
+     * DELETE /clients/{client}/calls/texts/{text}
+     *
+     * Arguments: client, text, confirm.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function deleteCallText(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'DELETE', 'path' => '/clients/{client}/calls/texts/{text}', 'pathParams' => ['client', 'text'], 'query' => ['confirm']], $params, $options);
     }
 
     /**
@@ -14166,6 +14514,612 @@ class AdminClient extends BaseClient
     }
 
     /**
+     * List dropship suppliers
+     *
+     * GET /clients/{client}/products/suppliers
+     *
+     * Arguments: client, fields, limit, cursor.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function listSuppliers(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/products/suppliers', 'pathParams' => ['client'], 'query' => ['fields', 'limit', 'cursor']], $params, $options);
+    }
+
+    /**
+     * Every item of listSuppliers(), fetching page after page.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     * @return \Generator<int, mixed>
+     */
+    public function iterSuppliers(array $params = [], array $options = []): \Generator
+    {
+        return $this->paginate(
+            fn (array $p): Response => $this->listSuppliers($p, $options),
+            null,
+            $params,
+        );
+    }
+
+    /**
+     * List the supplier products chosen
+     *
+     * GET /clients/{client}/products/suppliers/import-list
+     *
+     * Arguments: client, search, supplier, state, missing, moved, order_by, dir, offset, fields, limit, cursor.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function listImportList(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/products/suppliers/import-list', 'pathParams' => ['client'], 'query' => ['search', 'supplier', 'state', 'missing', 'moved', 'order_by', 'dir', 'offset', 'fields', 'limit', 'cursor']], $params, $options);
+    }
+
+    /**
+     * Every item of listImportList(), fetching page after page.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     * @return \Generator<int, mixed>
+     */
+    public function iterImportList(array $params = [], array $options = []): \Generator
+    {
+        return $this->paginate(
+            fn (array $p): Response => $this->listImportList($p, $options),
+            null,
+            $params,
+        );
+    }
+
+    /**
+     * Check cost and stock of chosen products
+     *
+     * POST /clients/{client}/products/suppliers/import-list/check
+     *
+     * Arguments: client, ids, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function checkImportList(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/products/suppliers/import-list/check', 'pathParams' => ['client'], 'body' => ['ids'], 'extraBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * List product suggestions
+     *
+     * GET /clients/{client}/products/suppliers/suggestions
+     *
+     * Arguments: client, run, group, supplier, search, answer, order_by, dir, offset, fields, limit, cursor.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function listSupplierSuggestions(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/products/suppliers/suggestions', 'pathParams' => ['client'], 'query' => ['run', 'group', 'supplier', 'search', 'answer', 'order_by', 'dir', 'offset', 'fields', 'limit', 'cursor']], $params, $options);
+    }
+
+    /**
+     * Every item of listSupplierSuggestions(), fetching page after page.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     * @return \Generator<int, mixed>
+     */
+    public function iterSupplierSuggestions(array $params = [], array $options = []): \Generator
+    {
+        return $this->paginate(
+            fn (array $p): Response => $this->listSupplierSuggestions($p, $options),
+            null,
+            $params,
+        );
+    }
+
+    /**
+     * List searches without a product
+     *
+     * GET /clients/{client}/products/suppliers/suggestions/plain
+     *
+     * Arguments: client, fields, limit, cursor.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function listSearchesWithoutProducts(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/products/suppliers/suggestions/plain', 'pathParams' => ['client'], 'query' => ['fields', 'limit', 'cursor']], $params, $options);
+    }
+
+    /**
+     * Every item of listSearchesWithoutProducts(), fetching page after page.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     * @return \Generator<int, mixed>
+     */
+    public function iterSearchesWithoutProducts(array $params = [], array $options = []): \Generator
+    {
+        return $this->paginate(
+            fn (array $p): Response => $this->listSearchesWithoutProducts($p, $options),
+            null,
+            $params,
+        );
+    }
+
+    /**
+     * Get the product suggestion settings
+     *
+     * GET /clients/{client}/products/suppliers/suggestions/settings
+     *
+     * Arguments: client, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getSupplierSuggestionSettings(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/products/suppliers/suggestions/settings', 'pathParams' => ['client'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
+     * Change the product suggestion settings
+     *
+     * PUT /clients/{client}/products/suppliers/suggestions/settings
+     *
+     * Arguments: client, monthly_limit, country, floor, barred, marketplace, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function setSupplierSuggestionSettings(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'PUT', 'path' => '/clients/{client}/products/suppliers/suggestions/settings', 'pathParams' => ['client'], 'body' => ['monthly_limit', 'country', 'floor', 'barred', 'marketplace'], 'extraBody' => true], $params, $options);
+    }
+
+    /**
+     * Look for products to add
+     *
+     * POST /clients/{client}/products/suppliers/suggestions/start
+     *
+     * Arguments: client, confirm, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function startSupplierSuggestions(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/products/suppliers/suggestions/start', 'pathParams' => ['client'], 'body' => ['confirm'], 'extraBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Say what you think of suggestions
+     *
+     * POST /clients/{client}/products/suppliers/suggestions/answer
+     *
+     * Arguments: client, run, ids, what, why, text, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function answerSupplierSuggestions(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/products/suppliers/suggestions/answer', 'pathParams' => ['client'], 'body' => ['run', 'ids', 'what', 'why', 'text'], 'extraBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Put suggestions on the Import List
+     *
+     * POST /clients/{client}/products/suppliers/suggestions/add
+     *
+     * Arguments: client, run, ids, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function addSupplierSuggestions(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/products/suppliers/suggestions/add', 'pathParams' => ['client'], 'body' => ['run', 'ids'], 'extraBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Confirm that unknown products are gone
+     *
+     * POST /clients/{client}/products/suppliers/{supplier}/gone
+     *
+     * Arguments: client, supplier, account, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function confirmUnknownSupplierProducts(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/products/suppliers/{supplier}/gone', 'pathParams' => ['client', 'supplier'], 'body' => ['account'], 'extraBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Get how stores follow a supplier's stock
+     *
+     * GET /clients/{client}/products/suppliers/{supplier}/store-stock
+     *
+     * Arguments: client, supplier, account, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getSupplierStoreStock(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/products/suppliers/{supplier}/store-stock', 'pathParams' => ['client', 'supplier'], 'query' => ['account', 'fields']], $params, $options);
+    }
+
+    /**
+     * Choose how a store follows a supplier's stock
+     *
+     * PUT /clients/{client}/products/suppliers/{supplier}/store-stock
+     *
+     * Arguments: client, supplier, account, store, on, rev, location, warehouses, safety, cap, share, old_to_zero, zero_ok, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function setSupplierStoreStock(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'PUT', 'path' => '/clients/{client}/products/suppliers/{supplier}/store-stock', 'pathParams' => ['client', 'supplier'], 'body' => ['account', 'store', 'on', 'rev', 'location', 'warehouses', 'safety', 'cap', 'share', 'old_to_zero', 'zero_ok'], 'extraBody' => true], $params, $options);
+    }
+
+    /**
+     * Let a supplier's stock count again
+     *
+     * POST /clients/{client}/products/suppliers/{supplier}/store-stock/take-back
+     *
+     * Arguments: client, supplier, account, store, product_ids, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function takeBackStoreStock(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/products/suppliers/{supplier}/store-stock/take-back', 'pathParams' => ['client', 'supplier'], 'body' => ['account', 'store', 'product_ids'], 'extraBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * List a store's locations for a supplier's stock
+     *
+     * GET /clients/{client}/products/suppliers/{supplier}/store-stock/locations
+     *
+     * Arguments: client, supplier, store, fields, limit, cursor.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function listSupplierStoreLocations(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/products/suppliers/{supplier}/store-stock/locations', 'pathParams' => ['client', 'supplier'], 'query' => ['store', 'fields', 'limit', 'cursor']], $params, $options);
+    }
+
+    /**
+     * Every item of listSupplierStoreLocations(), fetching page after page.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     * @return \Generator<int, mixed>
+     */
+    public function iterSupplierStoreLocations(array $params = [], array $options = []): \Generator
+    {
+        return $this->paginate(
+            fn (array $p): Response => $this->listSupplierStoreLocations($p, $options),
+            null,
+            $params,
+        );
+    }
+
+    /**
+     * Mark moved costs as seen
+     *
+     * POST /clients/{client}/products/suppliers/import-list/seen
+     *
+     * Arguments: client, ids, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function markImportCostsSeen(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/products/suppliers/import-list/seen', 'pathParams' => ['client'], 'body' => ['ids'], 'extraBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * See what creating chosen products would do
+     *
+     * POST /clients/{client}/products/suppliers/import-list/preview
+     *
+     * Arguments: client, ids, connection, price, tag, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function previewFromImportList(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/products/suppliers/import-list/preview', 'pathParams' => ['client'], 'body' => ['ids', 'connection', 'price', 'tag'], 'extraBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Prepare creating chosen products in the store
+     *
+     * POST /clients/{client}/products/suppliers/import-list/prepare
+     *
+     * Arguments: client, ids, connection, price, tag, product, instead_of, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function prepareFromImportList(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/products/suppliers/import-list/prepare', 'pathParams' => ['client'], 'body' => ['ids', 'connection', 'price', 'tag', 'product', 'instead_of'], 'extraBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Remove products from the Import List
+     *
+     * POST /clients/{client}/products/suppliers/import-list/remove
+     *
+     * Arguments: client, ids, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function removeFromImportList(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/products/suppliers/import-list/remove', 'pathParams' => ['client'], 'body' => ['ids'], 'extraBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * How filling missing product details is set up
+     *
+     * GET /clients/{client}/products/fill/settings
+     *
+     * Arguments: client, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getProductDetailSettings(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/products/fill/settings', 'pathParams' => ['client'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
+     * Change how missing product details are filled
+     *
+     * POST /clients/{client}/products/fill/settings
+     *
+     * Arguments: client, icecat_user, steps_off, monthly_limit, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function changeProductDetailSettings(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/products/fill/settings', 'pathParams' => ['client'], 'body' => ['icecat_user', 'steps_off', 'monthly_limit'], 'extraBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Rules that look for missing details of new supplier products
+     *
+     * GET /clients/{client}/products/fill/rules
+     *
+     * Arguments: client, fields, limit, cursor.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function listProductDetailRules(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/products/fill/rules', 'pathParams' => ['client'], 'query' => ['fields', 'limit', 'cursor']], $params, $options);
+    }
+
+    /**
+     * Every item of listProductDetailRules(), fetching page after page.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     * @return \Generator<int, mixed>
+     */
+    public function iterProductDetailRules(array $params = [], array $options = []): \Generator
+    {
+        return $this->paginate(
+            fn (array $p): Response => $this->listProductDetailRules($p, $options),
+            null,
+            $params,
+        );
+    }
+
+    /**
+     * Add or change a rule for missing product details
+     *
+     * POST /clients/{client}/products/fill/rules
+     *
+     * Arguments: client, id, name, supplier, fields, accept_alone, monthly_limit, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function saveProductDetailRule(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/products/fill/rules', 'pathParams' => ['client'], 'body' => ['id', 'name', 'supplier', 'fields', 'accept_alone', 'monthly_limit'], 'extraBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Remove a rule for missing product details
+     *
+     * POST /clients/{client}/products/fill/rules/remove
+     *
+     * Arguments: client, id, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function removeProductDetailRule(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/products/fill/rules/remove', 'pathParams' => ['client'], 'body' => ['id'], 'extraBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Look for the missing details of products
+     *
+     * POST /clients/{client}/products/fill
+     *
+     * Arguments: client, products, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function findProductDetails(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/products/fill', 'pathParams' => ['client'], 'body' => ['products'], 'extraBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * How a search for product details stands
+     *
+     * GET /clients/{client}/products/fill/jobs/{job}
+     *
+     * Arguments: client, job, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getProductDetailsJob(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/products/fill/jobs/{job}', 'pathParams' => ['client', 'job'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
+     * What was found for one product
+     *
+     * POST /clients/{client}/products/fill/show
+     *
+     * Arguments: client, product, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function showProductDetails(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/products/fill/show', 'pathParams' => ['client'], 'body' => ['product'], 'extraBody' => true], $params, $options);
+    }
+
+    /**
+     * Accept found product details
+     *
+     * POST /clients/{client}/products/fill/accept
+     *
+     * Arguments: client, product, values, confirmed, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function acceptProductDetails(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/products/fill/accept', 'pathParams' => ['client'], 'body' => ['product', 'values', 'confirmed'], 'extraBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Type a detail of an Import List product
+     *
+     * POST /clients/{client}/products/fill/value
+     *
+     * Arguments: client, product, field, value, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function setProductDetail(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/products/fill/value', 'pathParams' => ['client'], 'body' => ['product', 'field', 'value'], 'extraBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Report a found detail as wrong
+     *
+     * POST /clients/{client}/products/fill/report
+     *
+     * Arguments: client, product, field, source, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function reportProductDetail(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/products/fill/report', 'pathParams' => ['client'], 'body' => ['product', 'field', 'source'], 'extraBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Reject found product details
+     *
+     * POST /clients/{client}/products/fill/reject
+     *
+     * Arguments: client, product, values, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function rejectProductDetails(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/products/fill/reject', 'pathParams' => ['client'], 'body' => ['product', 'values'], 'extraBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Add supplier products to the Import List
+     *
+     * POST /clients/{client}/products/suppliers/{supplier}/chosen
+     *
+     * Arguments: client, supplier, part_numbers, connection, extraBody.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function addToImportList(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/products/suppliers/{supplier}/chosen', 'pathParams' => ['client', 'supplier'], 'body' => ['part_numbers', 'connection'], 'extraBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Find a dropship supplier's products
+     *
+     * GET /clients/{client}/products/suppliers/{supplier}/products
+     *
+     * Arguments: client, supplier, search, brand, category, manufacturer_part_number, connection, cursor, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function findSupplierProducts(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/products/suppliers/{supplier}/products', 'pathParams' => ['client', 'supplier'], 'query' => ['search', 'brand', 'category', 'manufacturer_part_number', 'connection', 'cursor', 'fields']], $params, $options);
+    }
+
+    /**
+     * Get a dropship supplier's product
+     *
+     * GET /clients/{client}/products/suppliers/{supplier}/product
+     *
+     * Arguments: client, supplier, part_number, connection, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getSupplierProduct(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/products/suppliers/{supplier}/product', 'pathParams' => ['client', 'supplier'], 'query' => ['part_number', 'connection', 'fields']], $params, $options);
+    }
+
+    /**
      * List items whose stock isn't counted
      *
      * GET /clients/{client}/products/stock/left-out
@@ -14876,6 +15830,37 @@ class AdminClient extends BaseClient
     public function getMapperCatalog(array $params = [], array $options = []): Response
     {
         return $this->call(['method' => 'GET', 'path' => '/clients/{client}/mapper/catalog', 'pathParams' => ['client'], 'query' => ['fields']], $params, $options);
+    }
+
+    /**
+     * List the audiences, lists or subsidiaries a Data Mapper rule can send to
+     *
+     * GET /clients/{client}/mapper-destinations/{service}/{connection}
+     *
+     * Arguments: client, service, connection, list, fields, limit, cursor.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function listMapperDestinationChoices(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/mapper-destinations/{service}/{connection}', 'pathParams' => ['client', 'service', 'connection'], 'query' => ['list', 'fields', 'limit', 'cursor']], $params, $options);
+    }
+
+    /**
+     * Every item of listMapperDestinationChoices(), fetching page after page.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     * @return \Generator<int, mixed>
+     */
+    public function iterMapperDestinationChoices(array $params = [], array $options = []): \Generator
+    {
+        return $this->paginate(
+            fn (array $p): Response => $this->listMapperDestinationChoices($p, $options),
+            null,
+            $params,
+        );
     }
 
     /**
@@ -15892,6 +16877,233 @@ class AdminClient extends BaseClient
             null,
             $params,
         );
+    }
+
+    /**
+     * List leads
+     *
+     * GET /clients/{client}/conversions/leads/list
+     *
+     * Arguments: client, start, end, range, q, status, quality, owner, kind, data_source, channel, traffic_source, medium, campaign, form, value_min, value_max, left_out, sort, dir, fields, limit, cursor.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function listLeads(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/conversions/leads/list', 'pathParams' => ['client'], 'query' => ['start', 'end', 'range', 'q', 'status', 'quality', 'owner', 'kind', 'data_source', 'channel', 'traffic_source', 'medium', 'campaign', 'form', 'value_min', 'value_max', 'left_out', 'sort', 'dir', 'fields', 'limit', 'cursor']], $params, $options);
+    }
+
+    /**
+     * Every item of listLeads(), fetching page after page.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     * @return \Generator<int, mixed>
+     */
+    public function iterLeads(array $params = [], array $options = []): \Generator
+    {
+        return $this->paginate(
+            fn (array $p): Response => $this->listLeads($p, $options),
+            null,
+            $params,
+        );
+    }
+
+    /**
+     * Get counts of leads
+     *
+     * GET /clients/{client}/conversions/leads/overview
+     *
+     * Arguments: client, start, end, range, q, status, quality, owner, kind, data_source, channel, traffic_source, medium, campaign, form, value_min, value_max, left_out, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getLeadsOverview(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/conversions/leads/overview', 'pathParams' => ['client'], 'query' => ['start', 'end', 'range', 'q', 'status', 'quality', 'owner', 'kind', 'data_source', 'channel', 'traffic_source', 'medium', 'campaign', 'form', 'value_min', 'value_max', 'left_out', 'fields']], $params, $options);
+    }
+
+    /**
+     * Export leads as CSV
+     *
+     * GET /clients/{client}/conversions/leads/export
+     *
+     * Arguments: client, start, end, range, q, status, quality, owner, kind, data_source, channel, traffic_source, medium, campaign, form, value_min, value_max, left_out, sort, dir, contacts, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function exportLeads(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/conversions/leads/export', 'pathParams' => ['client'], 'query' => ['start', 'end', 'range', 'q', 'status', 'quality', 'owner', 'kind', 'data_source', 'channel', 'traffic_source', 'medium', 'campaign', 'form', 'value_min', 'value_max', 'left_out', 'sort', 'dir', 'contacts', 'fields']], $params, $options);
+    }
+
+    /**
+     * Get a lead
+     *
+     * GET /clients/{client}/conversions/leads/lead
+     *
+     * Arguments: client, data_source, record, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function getLead(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/conversions/leads/lead', 'pathParams' => ['client'], 'query' => ['data_source', 'record', 'fields']], $params, $options);
+    }
+
+    /**
+     * Change a lead
+     *
+     * PUT /clients/{client}/conversions/leads/lead
+     *
+     * Arguments: client, data_source, record, status, owner, next_step, version.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function updateLead(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'PUT', 'path' => '/clients/{client}/conversions/leads/lead', 'pathParams' => ['client'], 'body' => ['data_source', 'record', 'status', 'owner', 'next_step', 'version']], $params, $options);
+    }
+
+    /**
+     * Change many leads
+     *
+     * POST /clients/{client}/conversions/leads/change
+     *
+     * Arguments: client, leads, status, owner, next_step.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function updateLeads(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/conversions/leads/change', 'pathParams' => ['client'], 'body' => ['leads', 'status', 'owner', 'next_step'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Label leads
+     *
+     * POST /clients/{client}/conversions/leads/quality
+     *
+     * Arguments: client, leads, quality, value, quote_value, sales_value.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function labelLeads(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/conversions/leads/quality', 'pathParams' => ['client'], 'body' => ['leads', 'quality', 'value', 'quote_value', 'sales_value'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Preview labelling leads
+     *
+     * POST /clients/{client}/conversions/leads/quality/preview
+     *
+     * Arguments: client, leads, quality, value, quote_value, sales_value.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function previewLeadLabels(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/conversions/leads/quality/preview', 'pathParams' => ['client'], 'body' => ['leads', 'quality', 'value', 'quote_value', 'sales_value']], $params, $options);
+    }
+
+    /**
+     * Add or change a note on a lead
+     *
+     * POST /clients/{client}/conversions/leads/note
+     *
+     * Arguments: client, data_source, record, text, id, delete.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function saveLeadNote(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/conversions/leads/note', 'pathParams' => ['client'], 'body' => ['data_source', 'record', 'text', 'id', 'delete'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Read who leads are
+     *
+     * POST /clients/{client}/conversions/leads/details
+     *
+     * Arguments: client, leads.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function readLeadContacts(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/conversions/leads/details', 'pathParams' => ['client'], 'body' => ['leads']], $params, $options);
+    }
+
+    /**
+     * List who a lead can be given to
+     *
+     * GET /clients/{client}/conversions/leads/people
+     *
+     * Arguments: client, fields, limit, cursor.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function listLeadPeople(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/conversions/leads/people', 'pathParams' => ['client'], 'query' => ['fields', 'limit', 'cursor']], $params, $options);
+    }
+
+    /**
+     * Every item of listLeadPeople(), fetching page after page.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     * @return \Generator<int, mixed>
+     */
+    public function iterLeadPeople(array $params = [], array $options = []): \Generator
+    {
+        return $this->paginate(
+            fn (array $p): Response => $this->listLeadPeople($p, $options),
+            null,
+            $params,
+        );
+    }
+
+    /**
+     * Compare the list of leads with the stored data
+     *
+     * POST /clients/{client}/conversions/leads/compare
+     *
+     * Arguments: client.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function compareLeads(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/conversions/leads/compare', 'pathParams' => ['client'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Find a person's leads
+     *
+     * POST /clients/{client}/conversions/leads/find
+     *
+     * Arguments: client, text, start, end, range, cursor.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function findLeadsByContact(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/conversions/leads/find', 'pathParams' => ['client'], 'body' => ['text', 'start', 'end', 'range', 'cursor']], $params, $options);
     }
 
     /**
@@ -17370,6 +18582,36 @@ class AdminClient extends BaseClient
     }
 
     /**
+     * Social mentions
+     *
+     * GET /clients/{client}/seo/social-mentions
+     *
+     * Arguments: client, project_id, source, tone, days, range, start_date, end_date, limit, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function seoSocialMentions(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/seo/social-mentions', 'pathParams' => ['client'], 'query' => ['project_id', 'source', 'tone', 'days', 'range', 'start_date', 'end_date', 'limit', 'fields']], $params, $options);
+    }
+
+    /**
+     * Forget a social author
+     *
+     * POST /clients/{client}/seo/forget-social-author
+     *
+     * Arguments: client, source, author.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function seoForgetSocialAuthor(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/seo/forget-social-author', 'pathParams' => ['client'], 'body' => ['source', 'author'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
      * Disavow file
      *
      * POST /clients/{client}/seo/disavow-file
@@ -18691,6 +19933,37 @@ class AdminClient extends BaseClient
     }
 
     /**
+     * Search devices
+     *
+     * GET /clients/{client}/nms/search-devices
+     *
+     * Arguments: client, q, status, location_id, group_id, type, vendor, tag, checked_from, end_of_life, firmware, linked, parent_id, alarms, sort, dir, group_by, limit, cursor, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsSearchDevices(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/nms/search-devices', 'pathParams' => ['client'], 'query' => ['q', 'status', 'location_id', 'group_id', 'type', 'vendor', 'tag', 'checked_from', 'end_of_life', 'firmware', 'linked', 'parent_id', 'alarms', 'sort', 'dir', 'group_by', 'limit', 'cursor', 'fields']], $params, $options);
+    }
+
+    /**
+     * Every item of nmsSearchDevices(), fetching page after page.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     * @return \Generator<int, mixed>
+     */
+    public function iterNmsSearchDevices(array $params = [], array $options = []): \Generator
+    {
+        return $this->paginate(
+            fn (array $p): Response => $this->nmsSearchDevices($p, $options),
+            null,
+            $params,
+        );
+    }
+
+    /**
      * Device details
      *
      * GET /clients/{client}/nms/get-device
@@ -19428,6 +20701,21 @@ class AdminClient extends BaseClient
     }
 
     /**
+     * Software versions
+     *
+     * GET /clients/{client}/nms/firmware-status
+     *
+     * Arguments: client, status, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsFirmwareStatus(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/nms/firmware-status', 'pathParams' => ['client'], 'query' => ['status', 'fields']], $params, $options);
+    }
+
+    /**
      * Status pages
      *
      * GET /clients/{client}/nms/list-status-pages
@@ -19853,14 +21141,14 @@ class AdminClient extends BaseClient
      *
      * POST /clients/{client}/nms/save-device
      *
-     * Arguments: client, node_id, ip, label, location_id, probe, checks, snmp_profile, credentials, vendor, type, model, tags, notes, parent_id, eos_date, eol_date, expect_minutes, detect_id, accept, probe_locations, probe_rule.
+     * Arguments: client, node_id, ip, label, location_id, probe, checks, snmp_profile, credentials, vendor, type, model, serial, software_version, tags, notes, parent_id, eos_date, eol_date, expect_minutes, detect_id, accept, probe_locations, probe_rule.
      *
      * @param array<string, mixed> $params
      * @param array{idempotencyKey?: string} $options
      */
     public function nmsSaveDevice(array $params = [], array $options = []): Response
     {
-        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-device', 'pathParams' => ['client'], 'body' => ['node_id', 'ip', 'label', 'location_id', 'probe', 'checks', 'snmp_profile', 'credentials', 'vendor', 'type', 'model', 'tags', 'notes', 'parent_id', 'eos_date', 'eol_date', 'expect_minutes', 'detect_id', 'accept', 'probe_locations', 'probe_rule'], 'takesKey' => true], $params, $options);
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-device', 'pathParams' => ['client'], 'body' => ['node_id', 'ip', 'label', 'location_id', 'probe', 'checks', 'snmp_profile', 'credentials', 'vendor', 'type', 'model', 'serial', 'software_version', 'tags', 'notes', 'parent_id', 'eos_date', 'eol_date', 'expect_minutes', 'detect_id', 'accept', 'probe_locations', 'probe_rule'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -19876,6 +21164,126 @@ class AdminClient extends BaseClient
     public function nmsDeleteDevice(array $params = [], array $options = []): Response
     {
         return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-device', 'pathParams' => ['client'], 'body' => ['node_id'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: pause device
+     *
+     * POST /clients/{client}/nms/pause-device
+     *
+     * Arguments: client, node_id, why, until.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsPauseDevice(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/pause-device', 'pathParams' => ['client'], 'body' => ['node_id', 'why', 'until'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: resume device
+     *
+     * POST /clients/{client}/nms/resume-device
+     *
+     * Arguments: client, node_id.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsResumeDevice(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/resume-device', 'pathParams' => ['client'], 'body' => ['node_id'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: remove device later
+     *
+     * POST /clients/{client}/nms/remove-device-later
+     *
+     * Arguments: client, node_id.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsRemoveDeviceLater(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/remove-device-later', 'pathParams' => ['client'], 'body' => ['node_id'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: export devices
+     *
+     * POST /clients/{client}/nms/export-devices
+     *
+     * Arguments: client, job_id, q, status, location_id, group_id, type, vendor, tag, end_of_life, firmware, linked, alarms.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsExportDevices(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/export-devices', 'pathParams' => ['client'], 'body' => ['job_id', 'q', 'status', 'location_id', 'group_id', 'type', 'vendor', 'tag', 'end_of_life', 'firmware', 'linked', 'alarms'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: bulk devices
+     *
+     * POST /clients/{client}/nms/bulk-devices
+     *
+     * Arguments: client, action, node_ids, add, remove, interval, group_id, name, mode, start, minutes, timezone, snmp_profile, credentials, why, until.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsBulkDevices(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/bulk-devices', 'pathParams' => ['client'], 'body' => ['action', 'node_ids', 'add', 'remove', 'interval', 'group_id', 'name', 'mode', 'start', 'minutes', 'timezone', 'snmp_profile', 'credentials', 'why', 'until'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: bulk status
+     *
+     * GET /clients/{client}/nms/bulk-status
+     *
+     * Arguments: client, job_id, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsBulkStatus(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/nms/bulk-status', 'pathParams' => ['client'], 'query' => ['job_id', 'fields']], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: bulk stop
+     *
+     * POST /clients/{client}/nms/bulk-stop
+     *
+     * Arguments: client, job_id.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsBulkStop(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/bulk-stop', 'pathParams' => ['client'], 'body' => ['job_id'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: bulk check
+     *
+     * POST /clients/{client}/nms/bulk-check
+     *
+     * Arguments: client, node_ids.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsBulkCheck(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/bulk-check', 'pathParams' => ['client'], 'body' => ['node_ids'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -20101,6 +21509,36 @@ class AdminClient extends BaseClient
     public function nmsDeleteThreshold(array $params = [], array $options = []): Response
     {
         return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-threshold', 'pathParams' => ['client'], 'body' => ['threshold_id'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: save approved version
+     *
+     * POST /clients/{client}/nms/save-approved-version
+     *
+     * Arguments: client, approved_id, family, model, version, note.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsSaveApprovedVersion(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/save-approved-version', 'pathParams' => ['client'], 'body' => ['approved_id', 'family', 'model', 'version', 'note'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: delete approved version
+     *
+     * POST /clients/{client}/nms/delete-approved-version
+     *
+     * Arguments: client, approved_id.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsDeleteApprovedVersion(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/delete-approved-version', 'pathParams' => ['client'], 'body' => ['approved_id'], 'takesKey' => true], $params, $options);
     }
 
     /**
@@ -20674,6 +22112,21 @@ class AdminClient extends BaseClient
     }
 
     /**
+     * Network Monitoring: renew log certificate
+     *
+     * POST /clients/{client}/nms/renew-log-certificate
+     *
+     * Arguments: client, body.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsRenewLogCertificate(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/renew-log-certificate', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
      * Network Monitoring: push token
      *
      * POST /clients/{client}/nms/push-token
@@ -20866,6 +22319,111 @@ class AdminClient extends BaseClient
     public function nmsNetcloudWebhook(array $params = [], array $options = []): Response
     {
         return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/netcloud-webhook', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: found devices
+     *
+     * GET /clients/{client}/nms/found-devices
+     *
+     * Arguments: client, state, q, location_id, vendor, type, sort, dir, offset, limit, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsFoundDevices(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/nms/found-devices', 'pathParams' => ['client'], 'query' => ['state', 'q', 'location_id', 'vendor', 'type', 'sort', 'dir', 'offset', 'limit', 'fields']], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: ignore found
+     *
+     * POST /clients/{client}/nms/ignore-found
+     *
+     * Arguments: client, devices, ignored.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsIgnoreFound(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/ignore-found', 'pathParams' => ['client'], 'body' => ['devices', 'ignored'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: group preview
+     *
+     * POST /clients/{client}/nms/group-preview
+     *
+     * Arguments: client, match, devices.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsGroupPreview(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/group-preview', 'pathParams' => ['client'], 'body' => ['match', 'devices']], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: add found
+     *
+     * POST /clients/{client}/nms/add-found
+     *
+     * Arguments: client, devices, tags.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsAddFound(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/add-found', 'pathParams' => ['client'], 'body' => ['devices', 'tags'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: import check
+     *
+     * POST /clients/{client}/nms/import-check
+     *
+     * Arguments: client, csv, devices.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsImportCheck(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/import-check', 'pathParams' => ['client'], 'body' => ['csv', 'devices']], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: import devices
+     *
+     * POST /clients/{client}/nms/import-devices
+     *
+     * Arguments: client, csv, devices, skip_wrong.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsImportDevices(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/import-devices', 'pathParams' => ['client'], 'body' => ['csv', 'devices', 'skip_wrong'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: device ports
+     *
+     * GET /clients/{client}/nms/device-ports
+     *
+     * Arguments: client, node_id, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsDevicePorts(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/nms/device-ports', 'pathParams' => ['client'], 'query' => ['node_id', 'fields']], $params, $options);
     }
 
     /**
@@ -22066,6 +23624,276 @@ class AdminClient extends BaseClient
     public function nmsBrandSummary(array $params = [], array $options = []): Response
     {
         return $this->call(['method' => 'GET', 'path' => '/clients/{client}/nms/brand-summary', 'pathParams' => ['client'], 'query' => ['args', 'fields']], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: helpdesk status
+     *
+     * GET /clients/{client}/nms/helpdesk-status
+     *
+     * Arguments: client, args, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsHelpdeskStatus(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/nms/helpdesk-status', 'pathParams' => ['client'], 'query' => ['args', 'fields']], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: helpdesk save
+     *
+     * POST /clients/{client}/nms/helpdesk-save
+     *
+     * Arguments: client, scope, enabled, ticket_type_id, resolved_status_id, priorities.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsHelpdeskSave(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/helpdesk-save', 'pathParams' => ['client'], 'body' => ['scope', 'enabled', 'ticket_type_id', 'resolved_status_id', 'priorities'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: helpdesk options
+     *
+     * GET /clients/{client}/nms/helpdesk-options
+     *
+     * Arguments: client, scope, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsHelpdeskOptions(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/nms/helpdesk-options', 'pathParams' => ['client'], 'query' => ['scope', 'fields']], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: helpdesk companies
+     *
+     * GET /clients/{client}/nms/helpdesk-companies
+     *
+     * Arguments: client, scope, search, page, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsHelpdeskCompanies(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/nms/helpdesk-companies', 'pathParams' => ['client'], 'query' => ['scope', 'search', 'page', 'fields']], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: helpdesk mappings
+     *
+     * GET /clients/{client}/nms/helpdesk-mappings
+     *
+     * Arguments: client, args, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsHelpdeskMappings(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/nms/helpdesk-mappings', 'pathParams' => ['client'], 'query' => ['args', 'fields']], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: helpdesk map
+     *
+     * POST /clients/{client}/nms/helpdesk-map
+     *
+     * Arguments: client, scope, mappings.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsHelpdeskMap(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/helpdesk-map', 'pathParams' => ['client'], 'body' => ['scope', 'mappings'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: helpdesk test
+     *
+     * POST /clients/{client}/nms/helpdesk-test
+     *
+     * Arguments: client, scope.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsHelpdeskTest(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/helpdesk-test', 'pathParams' => ['client'], 'body' => ['scope'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: helpdesk send test
+     *
+     * POST /clients/{client}/nms/helpdesk-send-test
+     *
+     * Arguments: client, body.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsHelpdeskSendTest(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/helpdesk-send-test', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: helpdesk disconnect
+     *
+     * POST /clients/{client}/nms/helpdesk-disconnect
+     *
+     * Arguments: client, scope.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsHelpdeskDisconnect(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/helpdesk-disconnect', 'pathParams' => ['client'], 'body' => ['scope'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: ninja status
+     *
+     * GET /clients/{client}/nms/ninja-status
+     *
+     * Arguments: client, args, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsNinjaStatus(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/nms/ninja-status', 'pathParams' => ['client'], 'query' => ['args', 'fields']], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: ninja devices
+     *
+     * GET /clients/{client}/nms/ninja-devices
+     *
+     * Arguments: client, state, q, type, sort, dir, offset, limit, fields.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsNinjaDevices(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'GET', 'path' => '/clients/{client}/nms/ninja-devices', 'pathParams' => ['client'], 'query' => ['state', 'q', 'type', 'sort', 'dir', 'offset', 'limit', 'fields']], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: ninja import
+     *
+     * POST /clients/{client}/nms/ninja-import
+     *
+     * Arguments: client, devices, location_id, confirm.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsNinjaImport(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/ninja-import', 'pathParams' => ['client'], 'body' => ['devices', 'location_id', 'confirm'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: ninja join
+     *
+     * POST /clients/{client}/nms/ninja-join
+     *
+     * Arguments: client, device, node_id.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsNinjaJoin(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/ninja-join', 'pathParams' => ['client'], 'body' => ['device', 'node_id'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: ninja unlink
+     *
+     * POST /clients/{client}/nms/ninja-unlink
+     *
+     * Arguments: client, device.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsNinjaUnlink(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/ninja-unlink', 'pathParams' => ['client'], 'body' => ['device'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: ninja ignore
+     *
+     * POST /clients/{client}/nms/ninja-ignore
+     *
+     * Arguments: client, devices, ignored.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsNinjaIgnore(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/ninja-ignore', 'pathParams' => ['client'], 'body' => ['devices', 'ignored'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: ninja not same
+     *
+     * POST /clients/{client}/nms/ninja-not-same
+     *
+     * Arguments: client, device, node_id.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsNinjaNotSame(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/ninja-not-same', 'pathParams' => ['client'], 'body' => ['device', 'node_id'], 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: ninja refresh
+     *
+     * POST /clients/{client}/nms/ninja-refresh
+     *
+     * Arguments: client, body.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsNinjaRefresh(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/ninja-refresh', 'pathParams' => ['client'], 'wholeBody' => true, 'takesKey' => true], $params, $options);
+    }
+
+    /**
+     * Network Monitoring: ninja rule save
+     *
+     * POST /clients/{client}/nms/ninja-rule-save
+     *
+     * Arguments: client, on, types, limit.
+     *
+     * @param array<string, mixed> $params
+     * @param array{idempotencyKey?: string} $options
+     */
+    public function nmsNinjaRuleSave(array $params = [], array $options = []): Response
+    {
+        return $this->call(['method' => 'POST', 'path' => '/clients/{client}/nms/ninja-rule-save', 'pathParams' => ['client'], 'body' => ['on', 'types', 'limit'], 'takesKey' => true], $params, $options);
     }
 
     /**
